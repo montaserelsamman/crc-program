@@ -162,7 +162,7 @@ crc-accounting-system/
 
 ### المطور:
 - **Montaser Elsamman**
-- **البريد الإلكتروني**: montaser.elsamman@hotmail.com
+- **البريد الإلكتروني**: montaser-elsamman@hotmail.com
 
 ### المساعدة:
 - راجع ملف `README-ELECTRON.md` لتفاصيل إصدار التطبيق
@@ -186,4 +186,5 @@ crc-accounting-system/
 ---
 
 **تم تطوير هذا النظام بواسطة Montaser Elsamman** 💼
+
 **تاريخ آخر تحديث: 2025**
