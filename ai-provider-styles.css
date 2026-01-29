@@ -1,0 +1,391 @@
+/* AI Provider Management Styles */
+/* تصميم إدارة مقدمي خدمات الذكاء الاصطناعي */
+
+.large-modal .modal-content {
+    max-width: 1000px;
+    width: 90%;
+    max-height: 90vh;
+    overflow-y: auto;
+}
+
+.current-provider-info {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: 20px;
+    border-radius: 10px;
+    margin-bottom: 25px;
+    text-align: center;
+}
+
+.current-provider-info h4 {
+    margin: 0 0 10px 0;
+    font-size: 1.3em;
+    font-weight: 600;
+}
+
+.current-provider-info p {
+    margin: 0;
+    opacity: 0.9;
+    font-size: 0.95em;
+}
+
+.providers-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap: 20px;
+    margin-bottom: 25px;
+}
+
+.provider-card {
+    border: 2px solid #e0e0e0;
+    border-radius: 12px;
+    padding: 20px;
+    background: #fff;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.provider-card:hover {
+    border-color: #007bff;
+    box-shadow: 0 5px 15px rgba(0, 123, 255, 0.1);
+    transform: translateY(-2px);
+}
+
+.provider-card.current {
+    border-color: #28a745;
+    background: linear-gradient(135deg, #f8fff9 0%, #e8f5e8 100%);
+}
+
+.provider-card.current::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, #28a745, #20c997);
+}
+
+.provider-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 15px;
+}
+
+.provider-header h4 {
+    margin: 0;
+    color: #333;
+    font-size: 1.2em;
+    font-weight: 600;
+}
+
+.provider-status {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.badge {
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 0.75em;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.current-badge {
+    background: #28a745;
+    color: white;
+}
+
+.configured-badge {
+    background: #17a2b8;
+    color: white;
+}
+
+.not-configured-badge {
+    background: #ffc107;
+    color: #333;
+}
+
+.provider-description {
+    color: #666;
+    font-size: 0.9em;
+    line-height: 1.5;
+    margin-bottom: 15px;
+}
+
+.provider-features {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 15px;
+}
+
+.feature-tag {
+    background: #f8f9fa;
+    color: #495057;
+    padding: 4px 8px;
+    border-radius: 15px;
+    font-size: 0.75em;
+    border: 1px solid #e9ecef;
+}
+
+.provider-info {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+    gap: 10px;
+    margin-bottom: 20px;
+    padding: 15px;
+    background: #f8f9fa;
+    border-radius: 8px;
+}
+
+.info-item {
+    text-align: center;
+    font-size: 0.85em;
+}
+
+.info-item strong {
+    display: block;
+    color: #333;
+    margin-bottom: 4px;
+    font-weight: 600;
+}
+
+.provider-actions {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.provider-actions button {
+    flex: 1;
+    min-width: 80px;
+    padding: 8px 12px;
+    border: none;
+    border-radius: 6px;
+    font-size: 0.85em;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+}
+
+.btn-configure {
+    background: #007bff;
+    color: white;
+}
+
+.btn-configure:hover {
+    background: #0056b3;
+    transform: translateY(-1px);
+}
+
+.btn-test {
+    background: #28a745;
+    color: white;
+}
+
+.btn-test:hover {
+    background: #1e7e34;
+    transform: translateY(-1px);
+}
+
+.btn-switch {
+    background: #17a2b8;
+    color: white;
+}
+
+.btn-switch:hover {
+    background: #117a8b;
+    transform: translateY(-1px);
+}
+
+.btn-switch:disabled {
+    background: #6c757d;
+    cursor: not-allowed;
+    opacity: 0.6;
+}
+
+.btn-switch:disabled:hover {
+    transform: none;
+}
+
+.modal-actions {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    padding-top: 20px;
+    border-top: 1px solid #e0e0e0;
+}
+
+.modal-actions button {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 6px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.secondary-btn {
+    background: #6c757d;
+    color: white;
+}
+
+.secondary-btn:hover {
+    background: #545b62;
+    transform: translateY(-1px);
+}
+
+/* API Key Configuration Modal */
+#apiKeyConfigModal .modal-content {
+    max-width: 500px;
+}
+
+#apiKeyConfigModal .form-group {
+    margin-bottom: 20px;
+}
+
+#apiKeyConfigModal label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+    color: #333;
+}
+
+#apiKeyConfigModal input[type="password"] {
+    width: 100%;
+    padding: 12px;
+    border: 2px solid #e0e0e0;
+    border-radius: 6px;
+    font-size: 14px;
+    transition: border-color 0.2s ease;
+}
+
+#apiKeyConfigModal input[type="password"]:focus {
+    outline: none;
+    border-color: #007bff;
+    box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.1);
+}
+
+#apiKeyConfigModal input[type="checkbox"] {
+    margin-right: 8px;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .large-modal .modal-content {
+        width: 95%;
+        margin: 10px;
+    }
+    
+    .providers-grid {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+    
+    .provider-actions {
+        flex-direction: column;
+    }
+    
+    .provider-actions button {
+        flex: none;
+    }
+    
+    .modal-actions {
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    .modal-actions button {
+        width: 100%;
+        max-width: 200px;
+    }
+}
+
+/* Animation for provider switching */
+.provider-card.switching {
+    animation: switchAnimation 0.5s ease-in-out;
+}
+
+@keyframes switchAnimation {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+    100% { transform: scale(1); }
+}
+
+/* Loading state */
+.provider-card.loading {
+    opacity: 0.7;
+    pointer-events: none;
+}
+
+.provider-card.loading::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 20px;
+    height: 20px;
+    margin: -10px 0 0 -10px;
+    border: 2px solid #f3f3f3;
+    border-top: 2px solid #007bff;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* Success/Error states */
+.provider-card.success {
+    border-color: #28a745;
+    background: linear-gradient(135deg, #f8fff9 0%, #e8f5e8 100%);
+}
+
+.provider-card.error {
+    border-color: #dc3545;
+    background: linear-gradient(135deg, #fff8f8 0%, #f8e8e8 100%);
+}
+
+/* Dark theme support */
+[data-theme="dark"] .provider-card {
+    background: #2d3748;
+    border-color: #4a5568;
+    color: #e2e8f0;
+}
+
+[data-theme="dark"] .provider-header h4 {
+    color: #e2e8f0;
+}
+
+[data-theme="dark"] .provider-description {
+    color: #a0aec0;
+}
+
+[data-theme="dark"] .feature-tag {
+    background: #4a5568;
+    color: #e2e8f0;
+    border-color: #2d3748;
+}
+
+[data-theme="dark"] .provider-info {
+    background: #1a202c;
+}
+
+[data-theme="dark"] .info-item strong {
+    color: #e2e8f0;
+}

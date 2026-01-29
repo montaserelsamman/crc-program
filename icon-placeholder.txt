@@ -1,0 +1,53 @@
+أيقونة التطبيق / Application Icon
+================================
+
+لتخصيص أيقونة التطبيق، تحتاج إلى:
+
+1. إنشاء ملف أيقونة بصيغة ICO أو PNG
+2. تسمية الملف icon.ico أو icon.png
+3. وضعه في المجلد الجذر للمشروع
+
+متطلبات الأيقونة:
+- الحجم: 256x256 بكسل (موصى به)
+- الخلفية: شفافة أو ملونة
+- التنسيق: ICO للويندوز، PNG للاستخدام العام
+
+يمكنك إنشاء أيقونة مجانية من:
+- https://favicon.io/favicon-generator/
+- https://www.favicon.cc/
+- https://icon-icons.com/
+
+أو استخدام أي برنامج تحرير صور مثل:
+- GIMP (مجاني)
+- Photoshop
+- Paint.NET (مجاني)
+
+بعد إضافة الأيقونة، أعد بناء التطبيق:
+npm run build-win
+
+Application Icon
+================
+
+To customize the application icon, you need to:
+
+1. Create an icon file in ICO or PNG format
+2. Name the file icon.ico or icon.png
+3. Place it in the project root folder
+
+Icon requirements:
+- Size: 256x256 pixels (recommended)
+- Background: Transparent or colored
+- Format: ICO for Windows, PNG for general use
+
+You can create a free icon from:
+- https://favicon.io/favicon-generator/
+- https://www.favicon.cc/
+- https://icon-icons.com/
+
+Or use any image editor like:
+- GIMP (free)
+- Photoshop
+- Paint.NET (free)
+
+After adding the icon, rebuild the application:
+npm run build-win

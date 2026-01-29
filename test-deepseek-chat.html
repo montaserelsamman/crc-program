@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>اختبار الدردشة مع Deepseek AI</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="css/deepseek-chat-styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        body {
+            background: #f8f9fa;
+            font-family: 'Cairo', sans-serif;
+            margin: 0;
+            padding: 20px;
+        }
+        
+        .test-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+        
+        .test-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+        
+        .test-header h1 {
+            margin: 0 0 10px 0;
+            font-size: 2em;
+        }
+        
+        .test-header p {
+            margin: 0;
+            opacity: 0.9;
+        }
+        
+        .test-content {
+            display: grid;
+            grid-template-columns: 1fr 300px;
+            gap: 0;
+            height: 80vh;
+        }
+        
+        .chat-section {
+            padding: 0;
+            border-left: 1px solid #e9ecef;
+        }
+        
+        .info-section {
+            padding: 20px;
+            background: #f8f9fa;
+            overflow-y: auto;
+        }
+        
+        .info-card {
+            background: white;
+            border-radius: 8px;
+            padding: 15px;
+            margin-bottom: 15px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+        
+        .info-card h3 {
+            margin: 0 0 10px 0;
+            color: #333;
+            font-size: 1.1em;
+        }
+        
+        .info-card p {
+            margin: 0;
+            color: #666;
+            font-size: 0.9em;
+            line-height: 1.5;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-top: 10px;
+        }
+        
+        .stat-item {
+            background: #f8f9fa;
+            padding: 10px;
+            border-radius: 6px;
+            text-align: center;
+        }
+        
+        .stat-value {
+            font-size: 1.2em;
+            font-weight: bold;
+            color: #007bff;
+        }
+        
+        .stat-label {
+            font-size: 0.8em;
+            color: #666;
+            margin-top: 5px;
+        }
+        
+        .test-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-top: 15px;
+        }
+        
+        .test-btn {
+            background: #007bff;
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.9em;
+            transition: all 0.2s ease;
+        }
+        
+        .test-btn:hover {
+            background: #0056b3;
+            transform: translateY(-1px);
+        }
+        
+        .test-btn.secondary {
+            background: #6c757d;
+        }
+        
+        .test-btn.secondary:hover {
+            background: #545b62;
+        }
+        
+        .test-btn.danger {
+            background: #dc3545;
+        }
+        
+        .test-btn.danger:hover {
+            background: #c82333;
+        }
+        
+        .sample-questions {
+            list-style: none;
+            padding: 0;
+            margin: 10px 0;
+        }
+        
+        .sample-questions li {
+            background: #e3f2fd;
+            margin: 5px 0;
+            padding: 8px 12px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.85em;
+            transition: all 0.2s ease;
+        }
+        
+        .sample-questions li:hover {
+            background: #bbdefb;
+            transform: translateX(-3px);
+        }
+        
+        @media (max-width: 768px) {
+            .test-content {
+                grid-template-columns: 1fr;
+                grid-template-rows: 1fr auto;
+            }
+            
+            .info-section {
+                border-top: 1px solid #e9ecef;
+                border-left: none;
+                max-height: 200px;
+            }
+            
+            .chat-section {
+                border-left: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="test-container">
+        <div class="test-header">
+            <h1><i class="fas fa-comments"></i> اختبار الدردشة مع Deepseek AI</h1>
+            <p>اختبر جميع ميزات الدردشة الذكية والتفاعل مع الذكاء الاصطناعي</p>
+        </div>
+        
+        <div class="test-content">
+            <!-- Chat Section -->
+            <div class="chat-section">
+                <!-- API Configuration Warning -->
+                <div id="apiConfigWarning" class="api-config-warning">
+                    <i class="fas fa-exclamation-triangle"></i>
+                    يجب إعداد مفتاح API أولاً لاستخدام الدردشة
+                    <button id="configureApiBtn" class="chat-control-btn" style="margin-right: 10px;">
+                        إعداد API
+                    </button>
+                </div>
+
+                <!-- Chat Container -->
+                <div id="chatContainer" class="chat-container" style="height: 100%; border-radius: 0;">
+                    <!-- Chat Header -->
+                    <div class="chat-header">
+                        <div class="chat-controls">
+                            <select id="providerSelect" class="provider-select" title="تغيير مقدم الخدمة">
+                                <!-- Options will be populated by JavaScript -->
+                            </select>
+                            <button id="clearChatBtn" class="chat-control-btn" title="مسح الدردشة">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                            <button id="exportChatBtn" class="chat-control-btn" title="تصدير الدردشة">
+                                <i class="fas fa-download"></i>
+                            </button>
+                        </div>
+                        <h3><i class="fas fa-robot"></i> Deepseek AI Assistant</h3>
+                        <p>مساعدك الذكي للأسئلة المحاسبية والعامة</p>
+                    </div>
+
+                    <!-- Chat Messages -->
+                    <div id="chatMessages" class="chat-messages">
+                        <!-- Messages will be rendered here -->
+                    </div>
+
+                    <!-- Chat Input -->
+                    <div class="chat-input-container">
+                        <div class="chat-input-wrapper">
+                            <textarea 
+                                id="chatInput" 
+                                class="chat-input" 
+                                placeholder="اكتب سؤالك هنا... (اضغط Enter للإرسال)"
+                                rows="1"
+                            ></textarea>
+                            <button id="sendChatBtn" class="send-btn" title="إرسال">
+                                <i class="fas fa-paper-plane"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Info Section -->
+            <div class="info-section">
+                <!-- Chat Statistics -->
+                <div class="info-card">
+                    <h3><i class="fas fa-chart-bar"></i> إحصائيات الدردشة</h3>
+                    <div class="stats-grid">
+                        <div class="stat-item">
+                            <div class="stat-value" id="totalMessages">0</div>
+                            <div class="stat-label">إجمالي الرسائل</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value" id="userMessages">0</div>
+                            <div class="stat-label">رسائل المستخدم</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value" id="aiMessages">0</div>
+                            <div class="stat-label">رسائل AI</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value" id="apiStatus">غير مُعد</div>
+                            <div class="stat-label">حالة API</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Test Controls -->
+                <div class="info-card">
+                    <h3><i class="fas fa-cogs"></i> أدوات الاختبار</h3>
+                    <div class="test-buttons">
+                        <button class="test-btn" onclick="updateStats()">
+                            <i class="fas fa-sync"></i> تحديث الإحصائيات
+                        </button>
+                        <button class="test-btn secondary" onclick="testApiConnection()">
+                            <i class="fas fa-wifi"></i> اختبار الاتصال
+                        </button>
+                        <button class="test-btn secondary" onclick="exportChat()">
+                            <i class="fas fa-download"></i> تصدير الدردشة
+                        </button>
+                        <button class="test-btn danger" onclick="clearAllData()">
+                            <i class="fas fa-trash-alt"></i> مسح جميع البيانات
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Sample Questions -->
+                <div class="info-card">
+                    <h3><i class="fas fa-question-circle"></i> أسئلة تجريبية</h3>
+                    <p>انقر على أي سؤال لإرساله:</p>
+                    <ul class="sample-questions">
+                        <li onclick="sendSampleQuestion('ما هو الفرق بين المدين والدائن؟')">
+                            ما هو الفرق بين المدين والدائن؟
+                        </li>
+                        <li onclick="sendSampleQuestion('كيف أحسب صافي الربح؟')">
+                            كيف أحسب صافي الربح؟
+                        </li>
+                        <li onclick="sendSampleQuestion('ما هي أنواع الأصول في المحاسبة؟')">
+                            ما هي أنواع الأصول في المحاسبة؟
+                        </li>
+                        <li onclick="sendSampleQuestion('اشرح لي قائمة المركز المالي')">
+                            اشرح لي قائمة المركز المالي
+                        </li>
+                        <li onclick="sendSampleQuestion('ما هي المعايير المحاسبية الدولية؟')">
+                            ما هي المعايير المحاسبية الدولية؟
+                        </li>
+                        <li onclick="sendSampleQuestion('كيف أعمل قيد يومية لعملية بيع؟')">
+                            كيف أعمل قيد يومية لعملية بيع؟
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Tips -->
+                <div class="info-card">
+                    <h3><i class="fas fa-lightbulb"></i> نصائح للاستخدام</h3>
+                    <p>
+                        • اطرح أسئلة واضحة ومحددة<br>
+                        • استخدم المصطلحات المحاسبية الصحيحة<br>
+                        • يمكنك طرح أسئلة متابعة<br>
+                        • الذكاء الاصطناعي يتذكر السياق<br>
+                        • جرب الأسئلة العامة أيضاً
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/deepseek-chat.js"></script>
+    
+    <script>
+        // Initialize page
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('Deepseek Chat Test Page Loaded');
+            
+            // Initialize chat
+            if (window.deepseekChat) {
+                window.deepseekChat.init();
+                
+                // Setup export button
+                const exportChatBtn = document.getElementById('exportChatBtn');
+                if (exportChatBtn) {
+                    exportChatBtn.addEventListener('click', () => {
+                        window.deepseekChat.exportChatHistory();
+                    });
+                }
+            }
+            
+            // Update stats initially
+            updateStats();
+            
+            // Update stats every 5 seconds
+            setInterval(updateStats, 5000);
+        });
+
+        // Update statistics
+        function updateStats() {
+            if (window.deepseekChat) {
+                const stats = window.deepseekChat.getChatStatistics();
+                
+                document.getElementById('totalMessages').textContent = stats.totalMessages;
+                document.getElementById('userMessages').textContent = stats.userMessages;
+                document.getElementById('aiMessages').textContent = stats.aiMessages;
+                document.getElementById('apiStatus').textContent = stats.isConfigured ? 'مُعد' : 'غير مُعد';
+                
+                // Update status color
+                const statusElement = document.getElementById('apiStatus');
+                statusElement.style.color = stats.isConfigured ? '#28a745' : '#dc3545';
+            }
+        }
+
+        // Test API connection
+        async function testApiConnection() {
+            if (window.deepseekChat && window.deepseekChat.isConfigured()) {
+                try {
+                    // Send a test message
+                    const chatInput = document.getElementById('chatInput');
+                    chatInput.value = 'اختبار الاتصال - هل تعمل بشكل صحيح؟';
+                    await window.deepseekChat.sendMessage();
+                    alert('✅ تم اختبار الاتصال بنجاح');
+                } catch (error) {
+                    alert('❌ فشل في اختبار الاتصال: ' + error.message);
+                }
+            } else {
+                alert('⚠️ يجب إعداد مفتاح API أولاً');
+                window.deepseekChat.showApiConfigModal();
+            }
+        }
+
+        // Export chat
+        function exportChat() {
+            if (window.deepseekChat) {
+                window.deepseekChat.exportChatHistory();
+            }
+        }
+
+        // Clear all data
+        function clearAllData() {
+            if (confirm('هل أنت متأكد من مسح جميع بيانات الدردشة؟ هذا الإجراء لا يمكن التراجع عنه.')) {
+                localStorage.removeItem('deepseek_chat_history');
+                localStorage.removeItem('deepseek_api_key');
+                
+                if (window.deepseekChat) {
+                    window.deepseekChat.chatHistory = [];
+                    window.deepseekChat.apiKey = null;
+                    window.deepseekChat.renderChatHistory();
+                    window.deepseekChat.checkApiConfiguration();
+                }
+                
+                updateStats();
+                alert('تم مسح جميع البيانات بنجاح');
+            }
+        }
+
+        // Send sample question
+        function sendSampleQuestion(question) {
+            const chatInput = document.getElementById('chatInput');
+            chatInput.value = question;
+            chatInput.focus();
+            
+            // Auto-resize textarea
+            chatInput.style.height = 'auto';
+            chatInput.style.height = Math.min(chatInput.scrollHeight, 120) + 'px';
+        }
+    </script>
+</body>
+</html>

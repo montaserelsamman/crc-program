@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>اختبار الترجمة - التأكد من العمل</title>
+    <style>
+        body {
+            font-family: 'Cairo', Arial, sans-serif;
+            margin: 20px;
+            background: #f5f5f5;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .test-section {
+            margin: 20px 0;
+            padding: 20px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+        .input-group {
+            margin: 15px 0;
+        }
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+        input, textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+        .result {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 5px;
+            border-left: 4px solid #2563eb;
+            margin: 10px 0;
+        }
+        .success {
+            background: #d4edda;
+            color: #155724;
+            border-left-color: #28a745;
+        }
+        .error {
+            background: #f8d7da;
+            color: #721c24;
+            border-left-color: #dc3545;
+        }
+        .test-button {
+            background: #2563eb;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin: 10px 5px;
+        }
+        .debug-info {
+            background: #e9ecef;
+            padding: 15px;
+            border-radius: 5px;
+            font-family: monospace;
+            font-size: 12px;
+            margin: 10px 0;
+            max-height: 300px;
+            overflow-y: auto;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🔧 اختبار الترجمة - التأكد من العمل</h1>
+        
+        <div class="test-section">
+            <h2>📊 حالة النظام</h2>
+            <div id="systemStatus">
+                <p>جاري فحص النظام...</p>
+            </div>
+        </div>
+
+        <div class="test-section">
+            <h2>🔍 اختبار الترجمة</h2>
+            <div class="input-group">
+                <label for="arabicInput">اسم الحساب بالعربية:</label>
+                <input type="text" id="arabicInput" placeholder="مثال: نقدية" oninput="testTranslation()">
+            </div>
+            <div class="input-group">
+                <label for="englishOutput">الترجمة الإنجليزية:</label>
+                <input type="text" id="englishOutput" readonly>
+            </div>
+            <button class="test-button" onclick="testTranslation()">ترجمة</button>
+            <button class="test-button" onclick="clearFields()">مسح</button>
+            <div id="translationResult"></div>
+        </div>
+
+        <div class="test-section">
+            <h2>⚡ اختبارات سريعة</h2>
+            <button class="test-button" onclick="quickTest('نقدية')">نقدية</button>
+            <button class="test-button" onclick="quickTest('مصاريف رواتب')">مصاريف رواتب</button>
+            <button class="test-button" onclick="quickTest('إيرادات مبيعات')">إيرادات مبيعات</button>
+            <button class="test-button" onclick="quickTest('أصول ثابتة')">أصول ثابتة</button>
+        </div>
+
+        <div class="test-section">
+            <h2>🐛 معلومات التصحيح</h2>
+            <div id="debugInfo" class="debug-info">
+                <p>جاري جمع معلومات التصحيح...</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/utils.js"></script>
+    <script>
+        // Initialize on page load
+        document.addEventListener('DOMContentLoaded', () => {
+            console.log('System loaded, checking components...');
+            checkSystem();
+            collectDebugInfo();
+        });
+
+        // Check system components
+        function checkSystem() {
+            const statusDiv = document.getElementById('systemStatus');
+            let status = '<h3>حالة النظام:</h3>';
+            
+            // Check window object
+            if (typeof window !== 'undefined') {
+                status += '<p>✅ window object: موجود</p>';
+            } else {
+                status += '<p>❌ window object: غير موجود</p>';
+            }
+            
+            // Check accounting dictionary
+            if (window.accountingDictionary) {
+                const dictSize = Object.keys(window.accountingDictionary).length;
+                status += `<p>✅ قاموس المحاسبة: موجود (${dictSize} مصطلح)</p>`;
+                
+                // Show some dictionary entries
+                const entries = Object.entries(window.accountingDictionary).slice(0, 5);
+                status += '<p><strong>أمثلة من القاموس:</strong></p>';
+                entries.forEach(([arabic, english]) => {
+                    status += `<p style="margin: 5px 0; padding: 5px; background: #f8f9fa; border-radius: 3px;">${arabic} → ${english}</p>`;
+                });
+            } else {
+                status += '<p>❌ قاموس المحاسبة: غير موجود</p>';
+            }
+            
+            // Check translation function
+            if (typeof translateAccountName === 'function') {
+                status += '<p>✅ دالة الترجمة: موجودة</p>';
+            } else {
+                status += '<p>❌ دالة الترجمة: غير موجودة</p>';
+            }
+            
+            statusDiv.innerHTML = status;
+        }
+
+        // Collect debug information
+        function collectDebugInfo() {
+            const debugDiv = document.getElementById('debugInfo');
+            let debug = '<h3>معلومات التصحيح:</h3>';
+            
+            // Check if utils.js loaded
+            debug += '<p><strong>ملف utils.js:</strong></p>';
+            if (typeof window.accountingDictionary !== 'undefined') {
+                debug += '<p>✅ تم تحميل utils.js بنجاح</p>';
+                debug += `<p>📊 عدد المصطلحات: ${Object.keys(window.accountingDictionary).length}</p>`;
+            } else {
+                debug += '<p>❌ لم يتم تحميل utils.js</p>';
+            }
+            
+            // Check translation function
+            debug += '<p><strong>دالة الترجمة:</strong></p>';
+            if (typeof translateAccountName === 'function') {
+                debug += '<p>✅ translateAccountName موجودة</p>';
+                
+                // Test the function
+                try {
+                    const testResult = translateAccountName('نقدية');
+                    debug += `<p>✅ اختبار الترجمة: "نقدية" → "${testResult}"</p>`;
+                } catch (error) {
+                    debug += `<p>❌ خطأ في اختبار الترجمة: ${error.message}</p>`;
+                }
+            } else {
+                debug += '<p>❌ translateAccountName غير موجودة</p>';
+            }
+            
+            // Check console for errors
+            debug += '<p><strong>أخطاء وحدة التحكم:</strong></p>';
+            debug += '<p>افتح وحدة التحكم (F12) لرؤية الأخطاء</p>';
+            
+            debugDiv.innerHTML = debug;
+        }
+
+        // Test translation function
+        function testTranslation() {
+            const arabicInput = document.getElementById('arabicInput').value.trim();
+            if (!arabicInput) {
+                showResult('يرجى إدخال نص للترجمة', 'error');
+                return;
+            }
+
+            try {
+                // Check if translateAccountName function exists
+                if (typeof translateAccountName !== 'function') {
+                    showResult('❌ دالة الترجمة غير موجودة!', 'error');
+                    return;
+                }
+
+                // Check if accounting dictionary exists
+                if (!window.accountingDictionary) {
+                    showResult('❌ قاموس المحاسبة غير موجود!', 'error');
+                    return;
+                }
+
+                console.log('Testing translation for:', arabicInput);
+                console.log('Dictionary available:', Object.keys(window.accountingDictionary).length, 'terms');
+                
+                const englishOutput = translateAccountName(arabicInput);
+                console.log('Translation result:', englishOutput);
+                
+                document.getElementById('englishOutput').value = englishOutput;
+                
+                if (englishOutput && englishOutput !== arabicInput) {
+                    showResult(`✅ تمت الترجمة بنجاح: "${arabicInput}" → "${englishOutput}"`, 'success');
+                } else {
+                    showResult(`⚠️ لم يتم العثور على ترجمة دقيقة لـ "${arabicInput}"`, 'error');
+                }
+            } catch (error) {
+                console.error('Translation error:', error);
+                showResult(`❌ خطأ في الترجمة: ${error.message}`, 'error');
+            }
+        }
+
+        // Quick test function
+        function quickTest(arabicText) {
+            document.getElementById('arabicInput').value = arabicText;
+            testTranslation();
+        }
+
+        // Clear form fields
+        function clearFields() {
+            document.getElementById('arabicInput').value = '';
+            document.getElementById('englishOutput').value = '';
+            document.getElementById('translationResult').innerHTML = '';
+        }
+
+        // Show result message
+        function showResult(message, type) {
+            const resultDiv = document.getElementById('translationResult');
+            resultDiv.innerHTML = `<div class="result ${type}">${message}</div>`;
+        }
+
+        // Test on load
+        setTimeout(() => {
+            console.log('=== DEBUG INFO ===');
+            console.log('window.accountingDictionary:', window.accountingDictionary);
+            console.log('typeof translateAccountName:', typeof translateAccountName);
+            
+            if (window.accountingDictionary) {
+                console.log('Dictionary size:', Object.keys(window.accountingDictionary).length);
+                console.log('Sample entries:', Object.entries(window.accountingDictionary).slice(0, 3));
+            }
+            
+            if (typeof translateAccountName === 'function') {
+                try {
+                    const testResult = translateAccountName('نقدية');
+                    console.log('Test translation result:', testResult);
+                } catch (error) {
+                    console.error('Test translation error:', error);
+                }
+            }
+        }, 1000);
+    </script>
+</body>
+</html>

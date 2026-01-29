@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>اختبار مدير مقدمي خدمات الذكاء الاصطناعي</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="css/ai-provider-styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        .test-container {
+            max-width: 1200px;
+            margin: 20px auto;
+            padding: 20px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .test-section {
+            margin-bottom: 30px;
+            padding: 20px;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+        }
+        
+        .test-btn {
+            background: #007bff;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 6px;
+            cursor: pointer;
+            margin: 10px 5px;
+            font-size: 16px;
+            transition: all 0.2s ease;
+        }
+        
+        .test-btn:hover {
+            background: #0056b3;
+            transform: translateY(-1px);
+        }
+        
+        .test-btn.secondary {
+            background: #6c757d;
+        }
+        
+        .test-btn.secondary:hover {
+            background: #545b62;
+        }
+        
+        .test-btn.success {
+            background: #28a745;
+        }
+        
+        .test-btn.success:hover {
+            background: #1e7e34;
+        }
+        
+        .test-btn.danger {
+            background: #dc3545;
+        }
+        
+        .test-btn.danger:hover {
+            background: #c82333;
+        }
+        
+        .status-display {
+            background: #f8f9fa;
+            border: 1px solid #e9ecef;
+            border-radius: 6px;
+            padding: 15px;
+            margin: 15px 0;
+            font-family: 'Courier New', monospace;
+            white-space: pre-wrap;
+            max-height: 300px;
+            overflow-y: auto;
+        }
+        
+        .provider-info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin: 20px 0;
+        }
+        
+        .provider-info-card {
+            background: #f8f9fa;
+            border: 1px solid #e9ecef;
+            border-radius: 8px;
+            padding: 15px;
+        }
+        
+        .provider-info-card h4 {
+            margin: 0 0 10px 0;
+            color: #333;
+        }
+        
+        .provider-info-card .status {
+            display: inline-block;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 0.8em;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        
+        .status.configured {
+            background: #d4edda;
+            color: #155724;
+        }
+        
+        .status.not-configured {
+            background: #f8d7da;
+            color: #721c24;
+        }
+        
+        .status.current {
+            background: #cce5ff;
+            color: #004085;
+        }
+        
+        .feature-list {
+            list-style: none;
+            padding: 0;
+            margin: 10px 0;
+        }
+        
+        .feature-list li {
+            padding: 2px 0;
+            font-size: 0.9em;
+        }
+        
+        .feature-list li::before {
+            content: '✓';
+            color: #28a745;
+            font-weight: bold;
+            margin-left: 8px;
+        }
+    </style>
+</head>
+<body>
+    <div class="test-container">
+        <h1><i class="fas fa-robot"></i> اختبار مدير مقدمي خدمات الذكاء الاصطناعي</h1>
+        
+        <!-- Current Status Section -->
+        <div class="test-section">
+            <h2><i class="fas fa-info-circle"></i> الحالة الحالية</h2>
+            <button onclick="showCurrentStatus()" class="test-btn">
+                <i class="fas fa-eye"></i> عرض الحالة الحالية
+            </button>
+            <button onclick="refreshStatus()" class="test-btn secondary">
+                <i class="fas fa-sync"></i> تحديث
+            </button>
+            <div id="currentStatus" class="status-display"></div>
+        </div>
+
+        <!-- Provider Management Section -->
+        <div class="test-section">
+            <h2><i class="fas fa-cogs"></i> إدارة المقدمين</h2>
+            <button onclick="openProviderManager()" class="test-btn success">
+                <i class="fas fa-tools"></i> فتح مدير المقدمين
+            </button>
+            <button onclick="switchToProvider('deepseek')" class="test-btn">
+                <i class="fas fa-exchange-alt"></i> التبديل إلى Deepseek
+            </button>
+            <button onclick="switchToProvider('openai')" class="test-btn">
+                <i class="fas fa-exchange-alt"></i> التبديل إلى OpenAI
+            </button>
+            <button onclick="switchToProvider('local')" class="test-btn">
+                <i class="fas fa-exchange-alt"></i> التبديل إلى المحلي
+            </button>
+        </div>
+
+        <!-- Provider Information Section -->
+        <div class="test-section">
+            <h2><i class="fas fa-list"></i> معلومات المقدمين</h2>
+            <button onclick="showAllProviders()" class="test-btn">
+                <i class="fas fa-list-ul"></i> عرض جميع المقدمين
+            </button>
+            <button onclick="showProviderStats()" class="test-btn">
+                <i class="fas fa-chart-bar"></i> إحصائيات المقدمين
+            </button>
+            <div id="providerInfo" class="provider-info-grid"></div>
+        </div>
+
+        <!-- Testing Section -->
+        <div class="test-section">
+            <h2><i class="fas fa-vial"></i> اختبار الاتصال</h2>
+            <button onclick="testCurrentProvider()" class="test-btn success">
+                <i class="fas fa-play"></i> اختبار المقدم الحالي
+            </button>
+            <button onclick="testAllProviders()" class="test-btn">
+                <i class="fas fa-list-check"></i> اختبار جميع المقدمين
+            </button>
+            <div id="testResults" class="status-display"></div>
+        </div>
+
+        <!-- Configuration Section -->
+        <div class="test-section">
+            <h2><i class="fas fa-download"></i> إدارة الإعدادات</h2>
+            <button onclick="exportConfiguration()" class="test-btn">
+                <i class="fas fa-download"></i> تصدير الإعدادات
+            </button>
+            <button onclick="importConfiguration()" class="test-btn">
+                <i class="fas fa-upload"></i> استيراد الإعدادات
+            </button>
+            <button onclick="resetConfiguration()" class="test-btn danger">
+                <i class="fas fa-trash"></i> إعادة تعيين الإعدادات
+            </button>
+        </div>
+
+        <!-- API Key Management Section -->
+        <div class="test-section">
+            <h2><i class="fas fa-key"></i> إدارة مفاتيح API</h2>
+            <button onclick="showApiKeyStatus()" class="test-btn">
+                <i class="fas fa-eye"></i> حالة مفاتيح API
+            </button>
+            <button onclick="configureProvider('deepseek')" class="test-btn">
+                <i class="fas fa-cog"></i> إعداد Deepseek
+            </button>
+            <button onclick="configureProvider('openai')" class="test-btn">
+                <i class="fas fa-cog"></i> إعداد OpenAI
+            </button>
+            <button onclick="configureProvider('claude')" class="test-btn">
+                <i class="fas fa-cog"></i> إعداد Claude
+            </button>
+            <div id="apiKeyStatus" class="status-display"></div>
+        </div>
+
+        <!-- Advanced Testing Section -->
+        <div class="test-section">
+            <h2><i class="fas fa-microscope"></i> اختبارات متقدمة</h2>
+            <button onclick="testTranslationIntegration()" class="test-btn">
+                <i class="fas fa-language"></i> اختبار تكامل الترجمة
+            </button>
+            <button onclick="testDocumentAnalysis()" class="test-btn">
+                <i class="fas fa-file-text"></i> اختبار تحليل المستندات
+            </button>
+            <button onclick="performanceTest()" class="test-btn">
+                <i class="fas fa-tachometer-alt"></i> اختبار الأداء
+            </button>
+            <div id="advancedTestResults" class="status-display"></div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/ai-provider-manager.js"></script>
+    <script src="js/online-translation-service.js"></script>
+    
+    <script>
+        // Initialize page
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('AI Provider Manager Test Page Loaded');
+            showCurrentStatus();
+        });
+
+        // Show current status
+        function showCurrentStatus() {
+            const statusDiv = document.getElementById('currentStatus');
+            
+            if (window.aiProviderManager) {
+                const currentProvider = window.aiProviderManager.getCurrentProvider();
+                const allProviders = window.aiProviderManager.getAllProviders();
+                
+                let status = `المقدم الحالي: ${currentProvider.displayName}\n`;
+                status += `الوصف: ${currentProvider.description}\n`;
+                status += `النموذج: ${currentProvider.model}\n`;
+                status += `الحالة: ${window.aiProviderManager.isProviderConfigured(window.aiProviderManager.currentProvider) ? 'مُعد' : 'غير مُعد'}\n\n`;
+                
+                status += `إجمالي المقدمين المتاحين: ${Object.keys(allProviders).length}\n`;
+                status += `المقدمين المُعدين: ${Object.keys(allProviders).filter(id => window.aiProviderManager.isProviderConfigured(id)).length}\n`;
+                
+                statusDiv.textContent = status;
+            } else {
+                statusDiv.textContent = 'مدير مقدمي الخدمات غير متاح';
+            }
+        }
+
+        // Refresh status
+        function refreshStatus() {
+            showCurrentStatus();
+            showProviderStats();
+        }
+
+        // Open provider manager
+        function openProviderManager() {
+            if (window.aiProviderManager) {
+                window.aiProviderManager.showProviderManagementModal();
+            } else {
+                alert('مدير مقدمي الخدمات غير متاح');
+            }
+        }
+
+        // Switch to provider
+        function switchToProvider(providerId) {
+            if (window.aiProviderManager) {
+                const success = window.aiProviderManager.switchProvider(providerId);
+                if (success) {
+                    alert(`تم التبديل إلى ${window.aiProviderManager.providers[providerId].displayName}`);
+                    showCurrentStatus();
+                } else {
+                    alert('فشل في التبديل');
+                }
+            }
+        }
+
+        // Show all providers
+        function showAllProviders() {
+            const infoDiv = document.getElementById('providerInfo');
+            
+            if (window.aiProviderManager) {
+                const providers = window.aiProviderManager.getAllProviders();
+                let html = '';
+                
+                Object.entries(providers).forEach(([id, provider]) => {
+                    const isConfigured = window.aiProviderManager.isProviderConfigured(id);
+                    const isCurrent = id === window.aiProviderManager.currentProvider;
+                    
+                    html += `
+                        <div class="provider-info-card">
+                            <h4>${provider.displayName}</h4>
+                            <div class="status ${isConfigured ? 'configured' : 'not-configured'} ${isCurrent ? 'current' : ''}">
+                                ${isCurrent ? 'الحالي' : ''} ${isConfigured ? 'مُعد' : 'غير مُعد'}
+                            </div>
+                            <p>${provider.description}</p>
+                            <ul class="feature-list">
+                                ${provider.features.map(feature => `<li>${feature}</li>`).join('')}
+                            </ul>
+                            <div><strong>التكلفة:</strong> ${provider.pricing}</div>
+                            <div><strong>السرعة:</strong> ${provider.speed}</div>
+                            <div><strong>الدقة:</strong> ${provider.accuracy}</div>
+                        </div>
+                    `;
+                });
+                
+                infoDiv.innerHTML = html;
+            }
+        }
+
+        // Show provider statistics
+        function showProviderStats() {
+            if (window.aiProviderManager) {
+                const providers = window.aiProviderManager.getAllProviders();
+                Object.keys(providers).forEach(id => {
+                    const stats = window.aiProviderManager.getProviderStats(id);
+                    console.log(`${stats.name} Stats:`, stats);
+                });
+            }
+        }
+
+        // Test current provider
+        async function testCurrentProvider() {
+            const resultsDiv = document.getElementById('testResults');
+            resultsDiv.textContent = 'جاري اختبار المقدم الحالي...';
+            
+            if (window.aiProviderManager) {
+                const currentProviderId = window.aiProviderManager.currentProvider;
+                const result = await window.aiProviderManager.testProvider(currentProviderId);
+                
+                let resultText = `اختبار ${window.aiProviderManager.providers[currentProviderId].displayName}:\n`;
+                resultText += `النتيجة: ${result.success ? 'نجح' : 'فشل'}\n`;
+                resultText += `الرسالة: ${result.message || result.error}\n`;
+                
+                resultsDiv.textContent = resultText;
+            }
+        }
+
+        // Test all providers
+        async function testAllProviders() {
+            const resultsDiv = document.getElementById('testResults');
+            resultsDiv.textContent = 'جاري اختبار جميع المقدمين...\n';
+            
+            if (window.aiProviderManager) {
+                const providers = window.aiProviderManager.getAllProviders();
+                let results = 'نتائج اختبار جميع المقدمين:\n\n';
+                
+                for (const [id, provider] of Object.entries(providers)) {
+                    const result = await window.aiProviderManager.testProvider(id);
+                    results += `${provider.displayName}: ${result.success ? '✅ نجح' : '❌ فشل'} - ${result.message || result.error}\n`;
+                }
+                
+                resultsDiv.textContent = results;
+            }
+        }
+
+        // Export configuration
+        function exportConfiguration() {
+            if (window.aiProviderManager) {
+                window.aiProviderManager.exportConfig();
+            }
+        }
+
+        // Import configuration
+        function importConfiguration() {
+            if (window.aiProviderManager) {
+                window.aiProviderManager.importConfig();
+            }
+        }
+
+        // Reset configuration
+        function resetConfiguration() {
+            if (confirm('هل أنت متأكد من إعادة تعيين جميع الإعدادات؟')) {
+                localStorage.removeItem('current_ai_provider');
+                localStorage.removeItem('ai_provider_settings');
+                Object.values(window.aiProviderManager.providers).forEach(provider => {
+                    if (provider.apiKeyStorage) {
+                        localStorage.removeItem(provider.apiKeyStorage);
+                    }
+                });
+                alert('تم إعادة تعيين الإعدادات');
+                location.reload();
+            }
+        }
+
+        // Show API key status
+        function showApiKeyStatus() {
+            const statusDiv = document.getElementById('apiKeyStatus');
+            
+            if (window.aiProviderManager) {
+                const providers = window.aiProviderManager.getAllProviders();
+                let status = 'حالة مفاتيح API:\n\n';
+                
+                Object.entries(providers).forEach(([id, provider]) => {
+                    if (!provider.isLocal) {
+                        const hasKey = window.aiProviderManager.isProviderConfigured(id);
+                        status += `${provider.displayName}: ${hasKey ? '✅ مُعد' : '❌ غير مُعد'}\n`;
+                    }
+                });
+                
+                statusDiv.textContent = status;
+            }
+        }
+
+        // Configure provider
+        function configureProvider(providerId) {
+            if (window.aiProviderManager) {
+                window.aiProviderManager.configureProvider(providerId);
+            }
+        }
+
+        // Test translation integration
+        function testTranslationIntegration() {
+            const resultsDiv = document.getElementById('advancedTestResults');
+            resultsDiv.textContent = 'اختبار تكامل الترجمة...\n';
+            
+            if (window.translationService) {
+                resultsDiv.textContent += 'خدمة الترجمة متاحة ✅\n';
+                const stats = window.translationService.getStatistics();
+                resultsDiv.textContent += `حجم القاموس: ${stats.dictionarySize}\n`;
+                resultsDiv.textContent += `حجم الذاكرة المؤقتة: ${stats.cacheSize}\n`;
+            } else {
+                resultsDiv.textContent += 'خدمة الترجمة غير متاحة ❌\n';
+            }
+        }
+
+        // Test document analysis
+        async function testDocumentAnalysis() {
+            const resultsDiv = document.getElementById('advancedTestResults');
+            resultsDiv.textContent = 'اختبار تحليل المستندات...\n';
+            
+            // This would test the actual document analysis functionality
+            resultsDiv.textContent += 'اختبار تحليل المستندات سيتم تنفيذه عند توفر النظام الكامل\n';
+        }
+
+        // Performance test
+        async function performanceTest() {
+            const resultsDiv = document.getElementById('advancedTestResults');
+            resultsDiv.textContent = 'اختبار الأداء...\n';
+            
+            const startTime = performance.now();
+            
+            // Test provider switching speed
+            if (window.aiProviderManager) {
+                const originalProvider = window.aiProviderManager.currentProvider;
+                
+                // Switch providers multiple times
+                window.aiProviderManager.switchProvider('local');
+                window.aiProviderManager.switchProvider('deepseek');
+                window.aiProviderManager.switchProvider(originalProvider);
+                
+                const endTime = performance.now();
+                resultsDiv.textContent += `وقت تبديل المقدمين: ${(endTime - startTime).toFixed(2)} مللي ثانية\n`;
+            }
+        }
+    </script>
+</body>
+</html>

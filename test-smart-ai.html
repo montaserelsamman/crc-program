@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>اختبار الذكاء الاصطناعي المحاسبي الذكي</title>
+    <style>
+        body {
+            font-family: 'Cairo', Arial, sans-serif;
+            margin: 20px;
+            background: #f5f5f5;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .test-section {
+            margin: 20px 0;
+            padding: 20px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+        .operation-test {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin: 20px 0;
+        }
+        .input-group {
+            margin: 15px 0;
+        }
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+        input, textarea, select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+        .test-button {
+            background: #2563eb;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin: 10px 5px;
+        }
+        .test-button:hover {
+            background: #1d4ed8;
+        }
+        .result {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 5px;
+            border-left: 4px solid #2563eb;
+            margin: 10px 0;
+        }
+        .success {
+            background: #d4edda;
+            color: #155724;
+            border-left-color: #28a745;
+        }
+        .error {
+            background: #f8d7da;
+            color: #721c24;
+            border-left-color: #dc3545;
+        }
+        .warning {
+            background: #fff3cd;
+            color: #856404;
+            border-left-color: #ffc107;
+        }
+        .journal-entry {
+            background: #e3f2fd;
+            border: 1px solid #2196f3;
+            border-radius: 5px;
+            padding: 15px;
+            margin: 15px 0;
+        }
+        .entry-line {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px;
+            border-bottom: 1px solid #e0e0e0;
+            margin: 5px 0;
+        }
+        .debit {
+            color: #d32f2f;
+            font-weight: bold;
+        }
+        .credit {
+            color: #388e3c;
+            font-weight: bold;
+        }
+        .confidence-meter {
+            background: #e0e0e0;
+            border-radius: 10px;
+            height: 20px;
+            margin: 10px 0;
+            overflow: hidden;
+        }
+        .confidence-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #ff4444, #ffaa00, #44ff44);
+            transition: width 0.3s ease;
+        }
+        .quick-test {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 10px;
+            margin: 20px 0;
+        }
+        .quick-test button {
+            background: #6c757d;
+            color: white;
+            border: none;
+            padding: 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            text-align: center;
+            font-size: 14px;
+        }
+        .quick-test button:hover {
+            background: #5a6268;
+        }
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            margin: 20px 0;
+        }
+        .stat-card {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 5px;
+            text-align: center;
+            border: 1px solid #dee2e6;
+        }
+        .stat-number {
+            font-size: 24px;
+            font-weight: bold;
+            color: #2563eb;
+        }
+        .stat-label {
+            color: #6c757d;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🧠 اختبار الذكاء الاصطناعي المحاسبي الذكي</h1>
+        
+        <div class="test-section">
+            <h2>📊 إحصائيات النظام</h2>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-number" id="totalOperations">0</div>
+                    <div class="stat-label">إجمالي العمليات</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="accuracy">0%</div>
+                    <div class="stat-label">معدل الدقة</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="confidence">منخفض</div>
+                    <div class="stat-label">مستوى الثقة</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="successfulOps">0</div>
+                    <div class="stat-label">العمليات الناجحة</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="test-section">
+            <h2>🔍 اختبار العمليات المحاسبية</h2>
+            <div class="operation-test">
+                <div>
+                    <div class="input-group">
+                        <label for="operationText">وصف العملية المحاسبية:</label>
+                        <textarea id="operationText" rows="4" placeholder="مثال: بيع بضاعة للعميل أحمد محمد بمبلغ 5000 جنيه نقداً"></textarea>
+                    </div>
+                    <div class="input-group">
+                        <label for="operationAmount">المبلغ (ج.م):</label>
+                        <input type="number" id="operationAmount" step="0.01" min="0" placeholder="0.00">
+                    </div>
+                    <button class="test-button" onclick="analyzeOperation()">
+                        <i class="fas fa-robot"></i> تحليل ذكي
+                    </button>
+                    <button class="test-button" onclick="clearFields()">
+                        <i class="fas fa-eraser"></i> مسح
+                    </button>
+                </div>
+                <div>
+                    <div class="input-group">
+                        <label>مستوى الثقة:</label>
+                        <div class="confidence-meter">
+                            <div class="confidence-fill" id="confidenceFill" style="width: 0%"></div>
+                        </div>
+                        <span id="confidenceText">0%</span>
+                    </div>
+                    <div class="input-group">
+                        <label>نوع العملية:</label>
+                        <input type="text" id="operationType" readonly>
+                    </div>
+                </div>
+            </div>
+            <div id="analysisResult"></div>
+        </div>
+
+        <div class="test-section">
+            <h2>⚡ اختبارات سريعة</h2>
+            <div class="quick-test">
+                <button onclick="quickTest('بيع بضاعة للعميل', 3000)">بيع بضاعة للعميل - 3000 ج.م</button>
+                <button onclick="quickTest('شراء معدات من المورد', 15000)">شراء معدات من المورد - 15000 ج.م</button>
+                <button onclick="quickTest('قبض نقدي من العميل', 5000)">قبض نقدي من العميل - 5000 ج.م</button>
+                <button onclick="quickTest('صرف رواتب الموظفين', 8000)">صرف رواتب الموظفين - 8000 ج.م</button>
+                <button onclick="quickTest('مصاريف إيجار المكتب', 2000)">مصاريف إيجار المكتب - 2000 ج.م</button>
+                <button onclick="quickTest('إيداع في البنك', 10000)">إيداع في البنك - 10000 ج.م</button>
+                <button onclick="quickTest('استلام قرض بنكي', 50000)">استلام قرض بنكي - 50000 ج.م</button>
+                <button onclick="quickTest('شراء أثاث للمكتب', 12000)">شراء أثاث للمكتب - 12000 ج.م</button>
+            </div>
+        </div>
+
+        <div class="test-section">
+            <h2>📋 القيود المحاسبية المنشأة</h2>
+            <div id="journalEntries"></div>
+        </div>
+
+        <div class="test-section">
+            <h2>🎯 اختبار الأنماط</h2>
+            <button class="test-button" onclick="testPatterns()">اختبار جميع الأنماط</button>
+            <div id="patternResults"></div>
+        </div>
+
+        <div class="test-section">
+            <h2>🔄 إدارة النظام</h2>
+            <button class="test-button" onclick="resetLearningData()">إعادة تعيين البيانات التعليمية</button>
+            <button class="test-button" onclick="exportLearningData()">تصدير البيانات التعليمية</button>
+            <button class="test-button" onclick="showOperationPatterns()">عرض أنماط العمليات</button>
+        </div>
+    </div>
+
+    <script src="js/utils.js"></script>
+    <script src="js/smart-accounting-ai.js"></script>
+    <script>
+        let journalEntries = [];
+
+        // Initialize the system
+        document.addEventListener('DOMContentLoaded', () => {
+            updateStats();
+            updateJournalEntries();
+        });
+
+        // Analyze operation using Smart AI
+        async function analyzeOperation() {
+            const operationText = document.getElementById('operationText').value.trim();
+            const operationAmount = parseFloat(document.getElementById('operationAmount').value) || 0;
+
+            if (!operationText) {
+                showResult('يرجى كتابة وصف العملية المحاسبية', 'error');
+                return;
+            }
+
+            if (operationAmount <= 0) {
+                showResult('يرجى إدخال مبلغ صحيح', 'error');
+                return;
+            }
+
+            try {
+                const result = await window.smartAccountingAI.analyzeOperation(operationText, operationAmount, 'text');
+                
+                if (result.success) {
+                    // Add to journal entries
+                    journalEntries.push(result.journalEntry);
+                    updateJournalEntries();
+                    
+                    // Show detailed result
+                    showDetailedResult(result);
+                    
+                    // Update stats
+                    updateStats();
+                } else {
+                    showResult(`❌ فشل في التحليل: ${result.error}`, 'error');
+                    if (result.fallbackEntry) {
+                        journalEntries.push(result.fallbackEntry);
+                        updateJournalEntries();
+                        showResult('✅ تم إنشاء قيد احتياطي', 'warning');
+                    }
+                }
+            } catch (error) {
+                console.error('Analysis error:', error);
+                showResult('❌ حدث خطأ في التحليل', 'error');
+            }
+        }
+
+        // Show detailed analysis result
+        function showDetailedResult(result) {
+            const confidence = Math.round(result.confidence * 100);
+            const entry = result.journalEntry;
+            
+            let message = `✅ تم تحليل العملية وإنشاء القيد بنجاح!\n\n`;
+            message += `الوصف: ${entry.description}\n`;
+            message += `المبلغ: ${entry.lines.reduce((sum, line) => sum + (line.debit || 0), 0)} ج.م\n`;
+            message += `مستوى الثقة: ${confidence}%\n\n`;
+            message += `تفاصيل القيد:\n`;
+            
+            entry.lines.forEach((line, index) => {
+                const accountName = getAccountName(line.account);
+                if (line.debit > 0) {
+                    message += `${index + 1}. مدين: ${accountName} - ${line.debit} ج.م\n`;
+                } else if (line.credit > 0) {
+                    message += `${index + 1}. دائن: ${accountName} - ${line.credit} ج.م\n`;
+                }
+            });
+
+            alert(message);
+        }
+
+        // Quick test function
+        function quickTest(text, amount) {
+            document.getElementById('operationText').value = text;
+            document.getElementById('operationAmount').value = amount;
+            analyzeOperation();
+        }
+
+        // Clear form fields
+        function clearFields() {
+            document.getElementById('operationText').value = '';
+            document.getElementById('operationAmount').value = '';
+            document.getElementById('analysisResult').innerHTML = '';
+            document.getElementById('confidenceFill').style.width = '0%';
+            document.getElementById('confidenceText').textContent = '0%';
+            document.getElementById('operationType').value = '';
+        }
+
+        // Show result message
+        function showResult(message, type) {
+            const resultDiv = document.getElementById('analysisResult');
+            resultDiv.innerHTML = `<div class="result ${type}">${message}</div>`;
+        }
+
+        // Update statistics
+        function updateStats() {
+            if (window.smartAccountingAI) {
+                const stats = window.smartAccountingAI.getLearningStats();
+                document.getElementById('totalOperations').textContent = stats.totalOperations;
+                document.getElementById('accuracy').textContent = Math.round(stats.accuracy * 100) + '%';
+                document.getElementById('confidence').textContent = stats.confidence === 'high' ? 'عالي' : stats.confidence === 'medium' ? 'متوسط' : 'منخفض';
+                document.getElementById('successfulOps').textContent = stats.recentSuccesses;
+            }
+        }
+
+        // Update journal entries display
+        function updateJournalEntries() {
+            const container = document.getElementById('journalEntries');
+            if (journalEntries.length === 0) {
+                container.innerHTML = '<p>لا توجد قيود محاسبية منشأة</p>';
+                return;
+            }
+
+            container.innerHTML = journalEntries.map((entry, index) => `
+                <div class="journal-entry">
+                    <h4>قيد رقم ${index + 1} - ${entry.description}</h4>
+                    <p><strong>التاريخ:</strong> ${entry.date} | <strong>المصدر:</strong> ${entry.source} | <strong>الثقة:</strong> ${Math.round((entry.confidence || 0) * 100)}%</p>
+                    <div class="entry-lines">
+                        ${entry.lines.map(line => `
+                            <div class="entry-line">
+                                <span>${getAccountName(line.account)}</span>
+                                <span class="${line.debit > 0 ? 'debit' : 'credit'}">
+                                    ${line.debit > 0 ? `مدين: ${line.debit}` : `دائن: ${line.credit}`} ج.م
+                                </span>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Get account name by code
+        function getAccountName(accountCode) {
+            const accountMappings = {
+                '1000': 'النقدية',
+                '1100': 'البنك',
+                '1200': 'العملاء',
+                '1300': 'المخزون',
+                '1400': 'الأصول الثابتة',
+                '2000': 'الموردين',
+                '2100': 'القروض',
+                '3000': 'رأس المال',
+                '3100': 'الأرباح المحتجزة',
+                '4000': 'المبيعات',
+                '4100': 'إيرادات أخرى',
+                '5000': 'تكلفة البضاعة المباعة',
+                '5100': 'مصاريف التشغيل',
+                '5200': 'مصاريف إدارية'
+            };
+            return accountMappings[accountCode] || accountCode;
+        }
+
+        // Test all patterns
+        function testPatterns() {
+            const patterns = window.smartAccountingAI.getOperationPatterns();
+            const resultsDiv = document.getElementById('patternResults');
+            
+            let results = '<h3>نتائج اختبار الأنماط:</h3>';
+            
+            Object.entries(patterns).forEach(([name, pattern]) => {
+                results += `<div class="result">
+                    <h4>${name}</h4>
+                    <p><strong>الأنماط:</strong> ${pattern.patterns.join(', ')}</p>
+                    <p><strong>الحسابات المدينة:</strong> ${pattern.debitAccounts.join(', ')}</p>
+                    <p><strong>الحسابات الدائنة:</strong> ${pattern.creditAccounts.join(', ')}</p>
+                    <p><strong>الوصف:</strong> ${pattern.description}</p>
+                </div>`;
+            });
+            
+            resultsDiv.innerHTML = results;
+        }
+
+        // Reset learning data
+        function resetLearningData() {
+            if (window.smartAccountingAI) {
+                window.smartAccountingAI.resetLearningData();
+                updateStats();
+                showResult('✅ تم إعادة تعيين البيانات التعليمية', 'success');
+            }
+        }
+
+        // Export learning data
+        function exportLearningData() {
+            if (window.smartAccountingAI) {
+                const data = window.smartAccountingAI.getLearningStats();
+                const dataStr = JSON.stringify(data, null, 2);
+                const dataBlob = new Blob([dataStr], {type: 'application/json'});
+                const url = URL.createObjectURL(dataBlob);
+                const link = document.createElement('a');
+                link.href = url;
+                link.download = 'smart-ai-learning-data.json';
+                link.click();
+                URL.revokeObjectURL(url);
+                showResult('✅ تم تصدير البيانات التعليمية', 'success');
+            }
+        }
+
+        // Show operation patterns
+        function showOperationPatterns() {
+            const patterns = window.smartAccountingAI.getOperationPatterns();
+            let message = '📋 أنماط العمليات المدعومة:\n\n';
+            
+            Object.entries(patterns).forEach(([name, pattern]) => {
+                message += `🔹 ${name}:\n`;
+                message += `   الأنماط: ${pattern.patterns.join(', ')}\n`;
+                message += `   الحسابات المدينة: ${pattern.debitAccounts.join(', ')}\n`;
+                message += `   الحسابات الدائنة: ${pattern.creditAccounts.join(', ')}\n`;
+                message += `   الوصف: ${pattern.description}\n\n`;
+            });
+            
+            alert(message);
+        }
+    </script>
+</body>
+</html>

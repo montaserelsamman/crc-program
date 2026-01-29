@@ -1,0 +1,55 @@
+{
+  "name": "crc-accounting-system",
+  "version": "1.0.0",
+  "description": "نظام المحاسبة المتكامل - CRC Accounting System",
+  "main": "electron-main.js",
+  "scripts": {
+    "start": "electron .",
+    "dev": "electron . --dev",
+    "build": "electron-builder",
+    "build-win": "electron-builder --win",
+    "dist": "electron-builder --publish=never"
+  },
+  "author": "Montaser Elsamman",
+  "license": "MIT",
+  "devDependencies": {
+    "electron": "^25.0.0",
+    "electron-builder": "^24.0.0"
+  },
+  "dependencies": {
+    "xlsx": "^0.18.5"
+  },
+  "build": {
+    "appId": "com.montaser.crc-accounting",
+    "productName": "نظام المحاسبة المتكامل",
+    "directories": {
+      "output": "dist_new"
+    },
+    "files": [
+      "**/*",
+      "!dist/**/*",
+      "!build/**/*",
+      "!*.md",
+      "!README*",
+      "!package-lock.json"
+    ],
+    "win": {
+      "target": "nsis"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "نظام المحاسبة المتكامل"
+    }
+  },
+  "keywords": [
+    "accounting",
+    "محاسبة",
+    "excel",
+    "electron",
+    "desktop-app"
+  ]
+}

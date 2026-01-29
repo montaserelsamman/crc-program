@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>اختبار الترجمة</title>
+    <style>
+        body {
+            font-family: 'Cairo', Arial, sans-serif;
+            margin: 20px;
+            background: #f5f5f5;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .test-section {
+            margin: 20px 0;
+            padding: 20px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+        .language-toggle {
+            background: #2563eb;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin: 10px;
+        }
+        .test-form {
+            margin: 20px 0;
+        }
+        .form-group {
+            margin: 15px 0;
+        }
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+        input, textarea, select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+        .alert {
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 5px;
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+        .success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>اختبار نظام الترجمة</h1>
+        
+        <div class="test-section">
+            <h2>تبديل اللغة</h2>
+            <button class="language-toggle" onclick="toggleLanguage()">
+                تبديل إلى الإنجليزية
+            </button>
+            <p>اللغة الحالية: <span id="currentLanguage">العربية</span></p>
+        </div>
+
+        <div class="test-section">
+            <h2>اختبار النصوص</h2>
+            <p data-translate="dashboard">لوحة التحكم</p>
+            <p data-translate="journal">دفتر اليومية</p>
+            <p data-translate="ledger">دفتر الأستاذ</p>
+            <p data-translate="addEntry">إضافة قيد</p>
+        </div>
+
+        <div class="test-section">
+            <h2>اختبار النماذج</h2>
+            <div class="test-form">
+                <div class="form-group">
+                    <label for="testPassword">كلمة المرور:</label>
+                    <input type="password" id="testPassword" placeholder="">
+                </div>
+                <div class="form-group">
+                    <label for="testDescription">وصف العملية:</label>
+                    <textarea id="testDescription" rows="3" placeholder=""></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="testAmount">المبلغ:</label>
+                    <input type="number" id="testAmount" placeholder="">
+                </div>
+            </div>
+        </div>
+
+        <div class="test-section">
+            <h2>اختبار الرسائل</h2>
+            <button onclick="testMessages()">اختبار الرسائل</button>
+            <div id="messageResults"></div>
+        </div>
+    </div>
+
+    <script src="js/utils.js"></script>
+    <script>
+        // Initialize translations
+        window.currentLanguage = 'ar';
+        
+        function toggleLanguage() {
+            window.currentLanguage = window.currentLanguage === 'ar' ? 'en' : 'ar';
+            updateLanguage();
+        }
+        
+        function updateLanguage() {
+            const isRTL = window.currentLanguage === 'ar';
+            document.documentElement.dir = isRTL ? 'rtl' : 'ltr';
+            document.documentElement.lang = window.currentLanguage;
+            
+            // Update translatable elements
+            document.querySelectorAll('[data-translate]').forEach(element => {
+                const key = element.getAttribute('data-translate');
+                if (window.translations[window.currentLanguage] && window.translations[window.currentLanguage][key]) {
+                    element.textContent = window.translations[window.currentLanguage][key];
+                }
+            });
+            
+            // Update form placeholders
+            updateFormPlaceholders();
+            
+            // Update language display
+            document.getElementById('currentLanguage').textContent = 
+                window.currentLanguage === 'ar' ? 'العربية' : 'English';
+            
+            // Update toggle button
+            const toggleBtn = document.querySelector('.language-toggle');
+            toggleBtn.textContent = 
+                window.currentLanguage === 'ar' ? 'تبديل إلى الإنجليزية' : 'Switch to Arabic';
+        }
+        
+        function updateFormPlaceholders() {
+            const passwordInput = document.getElementById('testPassword');
+            if (passwordInput) {
+                passwordInput.placeholder = window.translations[window.currentLanguage].passwordPlaceholder;
+            }
+            
+            const descriptionInput = document.getElementById('testDescription');
+            if (descriptionInput) {
+                descriptionInput.placeholder = window.translations[window.currentLanguage].operationTextPlaceholder;
+            }
+            
+            const amountInput = document.getElementById('testAmount');
+            if (amountInput) {
+                amountInput.placeholder = window.translations[window.currentLanguage].amountPlaceholder;
+            }
+        }
+        
+        function testMessages() {
+            const results = document.getElementById('messageResults');
+            results.innerHTML = '';
+            
+            // Test various messages
+            const messages = [
+                'fillRequiredFields',
+                'entryNeedsTwoLines',
+                'entryNotBalanced',
+                'entrySaved',
+                'confirmDeleteEntry'
+            ];
+            
+            messages.forEach(key => {
+                const message = window.translations[window.currentLanguage][key];
+                if (message) {
+                    const div = document.createElement('div');
+                    div.className = 'alert success';
+                    div.textContent = `${key}: ${message}`;
+                    results.appendChild(div);
+                }
+            });
+        }
+        
+        // Initialize on page load
+        document.addEventListener('DOMContentLoaded', () => {
+            updateLanguage();
+        });
+    </script>
+</body>
+</html>

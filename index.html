@@ -1,0 +1,841 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>نظام المحاسبة المتكامل</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="css/ai-provider-styles.css">
+    <link rel="stylesheet" href="css/deepseek-chat-styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Login Screen -->
+    <div id="loginContainer" class="login-container">
+        <div class="login-card">
+            <div class="login-header">
+                <i class="fas fa-calculator"></i>
+                <h1 id="loginTitle">نظام المحاسبة المتكامل</h1>
+                <p id="loginSubtitle">أدخل كلمة المرور للدخول إلى النظام</p>
+            </div>
+            <form id="loginForm" class="login-form">
+                <div class="input-group">
+                    <i class="fas fa-lock"></i>
+                    <input type="password" id="passwordInput" placeholder="" required>
+                </div>
+                <button type="submit" class="login-btn">
+                    <i class="fas fa-sign-in-alt"></i>
+                    <span id="loginBtnText">تسجيل الدخول</span>
+                </button>
+                <div id="loginError" class="error-message" style="display: none;">
+                    <i class="fas fa-exclamation-triangle"></i>
+                    <span id="errorText">كلمة مرور خاطئة</span>
+                </div>
+            </form>
+            <div class="developer-info">
+                <p>تم تطوير هذا البرنامج بواسطة:</p>
+                <ul>
+                    <li>الاسم: Montaser Elsamman</li>
+                    <li>البريد الإلكتروني: montaser-elsamman@hotmail.com</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Application -->
+    <div id="mainApp" class="main-app" style="display: none;">
+        <!-- Header -->
+        <header class="app-header">
+            <div class="header-content">
+                <div class="logo-section">
+                    <i class="fas fa-calculator"></i>
+                    <h1 id="appTitle">نظام المحاسبة المتكامل</h1>
+                </div>
+                <div class="header-controls">
+                    <button id="themeBtn" class="theme-btn">
+                        <i class="fas fa-moon"></i>
+                        <span id="themeText">الوضع المظلم</span>
+                    </button>
+                    <button id="langBtn" class="lang-btn">
+                        <i class="fas fa-language"></i>
+                        <span id="langText">English</span>
+                    </button>
+                    <button id="logoutBtn" class="logout-btn">
+                        <i class="fas fa-sign-out-alt"></i>
+                        <span id="logoutText">خروج</span>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Navigation -->
+        <nav class="main-nav">
+            <div class="nav-container">
+                <button class="nav-item active" data-section="dashboard">
+                    <i class="fas fa-tachometer-alt"></i>
+                    <span class="nav-text">لوحة التحكم</span>
+                </button>
+                <button class="nav-item" data-section="documents">
+                    <i class="fas fa-file-upload"></i>
+                    <span class="nav-text">المستندات</span>
+                </button>
+                <button class="nav-item" data-section="journal">
+                    <i class="fas fa-book"></i>
+                    <span class="nav-text">دفتر اليومية</span>
+                </button>
+                <button class="nav-item" data-section="ledger">
+                    <i class="fas fa-list-alt"></i>
+                    <span class="nav-text">دفتر الأستاذ</span>
+                </button>
+                <button class="nav-item" data-section="trial-balance">
+                    <i class="fas fa-balance-scale"></i>
+                    <span class="nav-text">ميزان المراجعة</span>
+                </button>
+                <button class="nav-item" data-section="chart-of-accounts">
+                    <i class="fas fa-sitemap"></i>
+                    <span class="nav-text" data-translate="chartOfAccounts">شجرة الحسابات</span>
+                </button>
+                <button class="nav-item" data-section="financial-statements">
+                    <i class="fas fa-chart-line"></i>
+                    <span class="nav-text">القوائم المالية</span>
+                </button>
+                <button class="nav-item" data-section="ai-chat">
+                    <i class="fas fa-comments"></i>
+                    <span class="nav-text">الدردشة مع AI</span>
+                </button>
+                <button class="nav-item" data-section="about">
+                    <i class="fas fa-info-circle"></i>
+                    <span class="nav-text">حول النظام</span>
+                </button>
+            </div>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Dashboard Section -->
+            <section id="dashboardSection" class="content-section active">
+                <div class="section-header">
+                    <h2 id="dashboardTitle">لوحة التحكم</h2>
+                </div>
+                <div class="dashboard-grid">
+                    <div class="dashboard-card" id="totalDocuments">
+                        <div class="card-icon" style="background: var(--primary-color);">
+                            <i class="fas fa-file-alt"></i>
+                        </div>
+                        <div class="card-content">
+                            <h3>إجمالي المستندات</h3>
+                            <div class="card-number">0</div>
+                        </div>
+                    </div>
+                    <div class="dashboard-card" id="totalEntries">
+                        <div class="card-icon" style="background: var(--success-color);">
+                            <i class="fas fa-book"></i>
+                        </div>
+                        <div class="card-content">
+                            <h3>إجمالي القيود</h3>
+                            <div class="card-number">0</div>
+                        </div>
+                    </div>
+                    <div class="dashboard-card" id="totalAccounts">
+                        <div class="card-icon" style="background: var(--info-color);">
+                            <i class="fas fa-list"></i>
+                        </div>
+                        <div class="card-content">
+                            <h3>إجمالي الحسابات</h3>
+                            <div class="card-number">0</div>
+                        </div>
+                    </div>
+                    <div class="dashboard-card" id="totalBalance">
+                        <div class="card-icon" style="background: var(--warning-color);">
+                            <i class="fas fa-balance-scale"></i>
+                        </div>
+                        <div class="card-content">
+                            <h3>إجمالي الأرصدة</h3>
+                            <div class="card-number">0.00 ج.م</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Documents Section -->
+            <section id="documentsSection" class="content-section">
+                <div class="section-header">
+                    <h2 id="documentsTitle">استيراد المستندات</h2>
+                    <div class="section-controls">
+                        <button id="configureAIBtn" class="secondary-btn">
+                            <i class="fas fa-robot"></i>
+                            <span>إدارة الذكاء الاصطناعي</span>
+                        </button>
+                        <div class="ai-status" id="aiStatus">
+                            <i class="fas fa-circle" style="color: #28a745;"></i>
+                            <span>ChatGPT متاح</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="input-tabs">
+                    <button class="tab-btn active" id="uploadTab">
+                        <i class="fas fa-upload"></i> رفع مستند
+                    </button>
+                    <button class="tab-btn" id="textTab">
+                        <i class="fas fa-edit"></i> كتابة العملية
+                    </button>
+                </div>
+
+                <div class="upload-area" id="uploadArea">
+                    <div class="upload-zone" id="uploadZone">
+                        <i class="fas fa-cloud-upload-alt"></i>
+                        <h3 id="uploadTitle">اسحب الملفات هنا أو انقر للاختيار</h3>
+                        <p id="uploadDescription">يدعم: PDF, Excel, صور (JPG, PNG)</p>
+                        <input type="file" id="fileInput" multiple accept=".pdf,.xlsx,.xls,.jpg,.jpeg,.png">
+                    </div>
+                </div>
+
+                <div class="text-input-area" id="textInputArea" style="display: none;">
+                    <div class="text-input-form">
+                        <div class="form-group">
+                            <label for="operationText">وصف العملية المحاسبية:</label>
+                            <textarea id="operationText" rows="4" placeholder=""></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label for="operationAmount">المبلغ (ج.م):</label>
+                            <input type="number" id="operationAmount" step="0.01" min="0" placeholder="">
+                        </div>
+                        <div class="form-actions">
+                            <button id="analyzeTextBtn" class="primary-btn">
+                                <i class="fas fa-robot"></i> تحليل بـ ChatGPT
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="uploaded-files">
+                    <h3 id="uploadedFilesTitle">الملفات المرفوعة</h3>
+                    <div id="filesList" class="files-list">
+                        <div class="empty-state">
+                            <i class="fas fa-folder-open"></i>
+                            <p id="noFilesText">لا توجد ملفات مرفوعة</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Journal Section -->
+            <section id="journalSection" class="content-section">
+                <div class="section-header">
+                    <h2 id="journalTitle">دفتر اليومية</h2>
+                    <div class="section-controls">
+                        <button id="addEntryBtn" class="primary-btn">
+                            <i class="fas fa-plus"></i>
+                            <span id="addJournalText">إضافة قيد جديد</span>
+                        </button>
+                        <button id="printJournalBtn" class="secondary-btn">
+                            <i class="fas fa-print"></i>
+                            <span id="printText">طباعة</span>
+                        </button>
+                    </div>
+                </div>
+                <div class="journal-container">
+                    <div id="journalContainer" class="journal-entries">
+                        <div class="empty-state">
+                            <i class="fas fa-book-open"></i>
+                            <p id="noJournalText">لا توجد قيود يومية</p>
+                            <p id="startJournalText">ابدأ بإضافة قيد جديد أو استيراد مستند</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Ledger Section -->
+            <section id="ledgerSection" class="content-section">
+                <div class="section-header">
+                    <h2 id="ledgerTitle">دفتر الأستاذ العام</h2>
+                    <div class="section-controls">
+                        <select id="accountFilter" class="filter-select">
+                            <option value="" id="allAccountsOption">جميع الحسابات</option>
+                        </select>
+                        <button id="printLedgerBtn" class="secondary-btn">
+                            <i class="fas fa-print"></i>
+                            <span>طباعة</span>
+                        </button>
+                    </div>
+                </div>
+                <div class="ledger-container">
+                    <div id="ledgerContainer" class="ledger-accounts">
+                        <div class="empty-state">
+                            <i class="fas fa-list-alt"></i>
+                            <p id="noLedgerText">لا توجد حركات في دفتر الأستاذ</p>
+                            <p id="startLedgerText">ابدأ بإضافة قيود يومية</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Trial Balance Section -->
+            <section id="trial-balanceSection" class="content-section">
+                <div class="section-header">
+                    <h2 id="trialBalanceTitle">ميزان المراجعة</h2>
+                    <div class="section-controls">
+                        <button id="printTrialBalanceBtn" class="secondary-btn">
+                            <i class="fas fa-print"></i>
+                            <span>طباعة</span>
+                        </button>
+                        <button id="exportExcelBtn" class="secondary-btn">
+                            <i class="fas fa-file-excel"></i>
+                            <span id="exportExcelText">تصدير Excel</span>
+                        </button>
+                    </div>
+                </div>
+                <div class="trial-balance-container">
+                    <div id="trialBalanceContainer" class="trial-balance-table">
+                        <div class="empty-state">
+                            <i class="fas fa-balance-scale"></i>
+                            <p id="noTrialBalanceText">لا توجد بيانات لميزان المراجعة</p>
+                            <p>ابدأ بإضافة قيود يومية</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Chart of Accounts Section -->
+            <section id="chart-of-accountsSection" class="content-section">
+                <div class="section-header">
+                    <h2 id="chartOfAccountsTitle" data-translate="chartOfAccounts">شجرة الحسابات</h2>
+                    <div class="section-controls">
+                        <button id="addAccountBtn" class="primary-btn">
+                            <i class="fas fa-plus"></i>
+                            <span id="addAccountText">إضافة حساب جديد</span>
+                        </button>
+                        <button id="printChartBtn" class="secondary-btn">
+                            <i class="fas fa-print"></i>
+                            <span>طباعة</span>
+                        </button>
+                        <button id="exportChartBtn" class="secondary-btn">
+                            <i class="fas fa-file-excel"></i>
+                            <span>تصدير Excel</span>
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="chart-filters">
+                    <div class="filter-group">
+                        <label for="accountTypeFilter">تصفية حسب النوع:</label>
+                        <select id="accountTypeFilter" class="filter-select">
+                            <option value="">جميع الأنواع</option>
+                            <option value="asset">الأصول</option>
+                            <option value="liability">الخصوم</option>
+                            <option value="equity">حقوق الملكية</option>
+                            <option value="revenue">الإيرادات</option>
+                            <option value="expense">المصروفات</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label for="accountSearchInput">البحث:</label>
+                        <input type="text" id="accountSearchInput" placeholder="" class="search-input">
+                    </div>
+                </div>
+
+                <div class="chart-container">
+                    <div id="chartOfAccountsContainer">
+                        <!-- Chart of accounts will be populated here -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- Financial Statements Section -->
+            <section id="financial-statementsSection" class="content-section">
+                <div class="section-header">
+                    <h2 id="financialStatementsTitle">القوائم المالية</h2>
+                    <div class="section-controls">
+                        <button id="printFinancialBtn" class="secondary-btn">
+                            <i class="fas fa-print"></i>
+                            <span id="printFinancialText">طباعة</span>
+                        </button>
+                        <button id="exportFinancialBtn" class="secondary-btn">
+                            <i class="fas fa-file-excel"></i>
+                            <span id="exportFinancialText">تصدير Excel</span>
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Financial Statements Navigation -->
+                <div class="financial-nav">
+                    <button class="financial-nav-item active" data-statement="income">
+                        <i class="fas fa-chart-line"></i>
+                        <span>قائمة الدخل</span>
+                    </button>
+                    <button class="financial-nav-item" data-statement="balance-sheet">
+                        <i class="fas fa-balance-scale"></i>
+                        <span>قائمة المركز المالي</span>
+                    </button>
+                    <button class="financial-nav-item" data-statement="cash-flow">
+                        <i class="fas fa-money-bill-wave"></i>
+                        <span>قائمة التدفقات النقدية</span>
+                    </button>
+                    <button class="financial-nav-item" data-statement="equity-changes">
+                        <i class="fas fa-exchange-alt"></i>
+                        <span>قائمة التغيرات في حقوق الملكية</span>
+                    </button>
+                    <button class="financial-nav-item" data-statement="profit-loss">
+                        <i class="fas fa-chart-pie"></i>
+                        <span>تقرير الأرباح والخسائر</span>
+                    </button>
+                </div>
+
+                <!-- Income Statement -->
+                <div id="incomeStatement" class="financial-statement active">
+                    <div class="statement-header">
+                        <h3>قائمة الدخل</h3>
+                        <p class="statement-period">للفترة المنتهية في <span id="incomeStatementDate"></span></p>
+                    </div>
+                    <div id="incomeStatementContainer" class="statement-container">
+                        <div class="empty-state">
+                            <i class="fas fa-chart-line"></i>
+                            <p>لا توجد بيانات لقائمة الدخل</p>
+                            <p>ابدأ بإضافة قيود يومية</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Balance Sheet -->
+                <div id="balanceSheet" class="financial-statement">
+                    <div class="statement-header">
+                        <h3>قائمة المركز المالي</h3>
+                        <p class="statement-period">كما في <span id="balanceSheetDate"></span></p>
+                    </div>
+                    <div id="balanceSheetContainer" class="statement-container">
+                        <div class="empty-state">
+                            <i class="fas fa-balance-scale"></i>
+                            <p>لا توجد بيانات لقائمة المركز المالي</p>
+                            <p>ابدأ بإضافة قيود يومية</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Cash Flow Statement -->
+                <div id="cashFlowStatement" class="financial-statement">
+                    <div class="statement-header">
+                        <h3>قائمة التدفقات النقدية</h3>
+                        <p class="statement-period">للفترة المنتهية في <span id="cashFlowStatementDate"></span></p>
+                    </div>
+                    <div id="cashFlowContainer" class="statement-container">
+                        <div class="empty-state">
+                            <i class="fas fa-money-bill-wave"></i>
+                            <p>لا توجد بيانات لقائمة التدفقات النقدية</p>
+                            <p>ابدأ بإضافة قيود يومية</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Statement of Changes in Equity -->
+                <div id="equityChangesStatement" class="financial-statement">
+                    <div class="statement-header">
+                        <h3>قائمة التغيرات في حقوق الملكية</h3>
+                        <p class="statement-period">للفترة المنتهية في <span id="equityChangesStatementDate"></span></p>
+                    </div>
+                    <div id="equityChangesContainer" class="statement-container">
+                        <div class="empty-state">
+                            <i class="fas fa-exchange-alt"></i>
+                            <p>لا توجد بيانات لقائمة التغيرات في حقوق الملكية</p>
+                            <p>ابدأ بإضافة قيود يومية</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Profit & Loss Report -->
+                <div id="profitLossReport" class="financial-statement">
+                    <div class="statement-header">
+                        <h3>تقرير الأرباح والخسائر التفاعلي</h3>
+                        <p class="statement-period">تحليل ديناميكي للأداء المالي</p>
+                    </div>
+                    <div id="profitLossContainer" class="statement-container">
+                        <div class="profit-loss-summary">
+                            <div class="summary-card profit">
+                                <div class="summary-icon">
+                                    <i class="fas fa-arrow-up"></i>
+                                </div>
+                                <div class="summary-content">
+                                    <h4>إجمالي الإيرادات</h4>
+                                    <div class="summary-amount" id="totalRevenue">0.00 ج.م</div>
+                                </div>
+                            </div>
+                            <div class="summary-card expense">
+                                <div class="summary-icon">
+                                    <i class="fas fa-arrow-down"></i>
+                                </div>
+                                <div class="summary-content">
+                                    <h4>إجمالي المصروفات</h4>
+                                    <div class="summary-amount" id="totalExpenses">0.00 ج.م</div>
+                                </div>
+                            </div>
+                            <div class="summary-card net-result">
+                                <div class="summary-icon">
+                                    <i class="fas fa-chart-pie"></i>
+                                </div>
+                                <div class="summary-content">
+                                    <h4>صافي الربح/الخسارة</h4>
+                                    <div class="summary-amount" id="netResult">0.00 ج.م</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="charts-container">
+                            <div class="chart-section">
+                                <h4>توزيع الإيرادات والمصروفات</h4>
+                                <canvas id="revenueExpenseChart" width="400" height="200"></canvas>
+                            </div>
+                            <div class="chart-section">
+                                <h4>اتجاه الأرباح الشهرية</h4>
+                                <canvas id="profitTrendChart" width="400" height="200"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- About Section -->
+            <section id="aboutSection" class="content-section">
+                <div class="section-header">
+                    <h2 id="aboutTitle">حول النظام</h2>
+                </div>
+                <div class="about-container">
+                    <div class="about-card">
+                        <h3 id="systemInfoTitle">معلومات النظام</h3>
+                        <ul>
+                            <li><strong>الاسم:</strong> نظام المحاسبة المتكامل</li>
+                            <li><strong>الإصدار:</strong> 1.0.0</li>
+                            <li><strong>التقنيات:</strong> HTML5, CSS3, JavaScript</li>
+                            <li><strong>الميزات:</strong> استيراد المستندات، OCR، قيود تلقائية</li>
+                            <li><strong>اللغات:</strong> العربية والإنجليزية</li>
+                        </ul>
+                    </div>
+                    <div class="developer-card">
+                        <h3 id="developerInfoTitle">معلومات المطور</h3>
+                        <p>تم تطوير هذا البرنامج بواسطة:</p>
+                        <ul>
+                            <li><strong>الاسم:</strong> Montaser Elsamman</li>
+                            <li><strong>البريد الإلكتروني:</strong>
+                                <a href="mailto:montaser-elsamman@hotmail.com">montaser-elsamman@hotmail.com</a>
+                            </li>
+                        </ul>
+                        <button class="contact-btn">
+                            <i class="fas fa-envelope"></i>
+                            <span>اتصل بالمطور</span>
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- AI Training Section -->
+            <section id="aiTrainingSection" class="content-section">
+                <div class="section-header">
+                    <h2>تدريب الذكاء الاصطناعي</h2>
+                    <p>يجب تدريب الذكاء الاصطناعي أولاً قبل أن يتمكن من إنشاء القيود بشكل مستقل</p>
+                </div>
+                
+                <div class="training-dashboard">
+                    <div class="training-status-card">
+                        <div class="status-header">
+                            <h3><i class="fas fa-robot"></i> حالة الذكاء الاصطناعي</h3>
+                            <div class="ai-status" id="aiStatus">
+                                <i class="fas fa-exclamation-triangle text-warning"></i>
+                                يحتاج للتدريب
+                            </div>
+                        </div>
+                        <div class="training-progress-container">
+                            <div class="progress-info">
+                                <span>التقدم:</span>
+                                <span id="trainingProgressText">0 / 20 دروس</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" id="trainingProgressBar" style="width: 0%"></div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="training-actions">
+                        <button id="startTrainingBtn" class="primary-btn">
+                            <i class="fas fa-play"></i>
+                            بدء التدريب
+                        </button>
+                        <button id="continueTrainingBtn" class="secondary-btn" style="display: none;">
+                            <i class="fas fa-forward"></i>
+                            متابعة التدريب
+                        </button>
+                        <button id="resetTrainingBtn" class="danger-btn">
+                            <i class="fas fa-refresh"></i>
+                            إعادة تعيين التدريب
+                        </button>
+                    </div>
+                    
+                    <div class="training-info">
+                        <h4>كيفية التدريب:</h4>
+                        <div class="info-grid">
+                            <div class="info-item">
+                                <i class="fas fa-book-open"></i>
+                                <h5>الدروس التفاعلية</h5>
+                                <p>سيعرض عليك النظام معاملات محاسبية متنوعة</p>
+                            </div>
+                            <div class="info-item">
+                                <i class="fas fa-edit"></i>
+                                <h5>إنشاء القيود</h5>
+                                <p>قم بإنشاء القيد الصحيح لكل معاملة</p>
+                            </div>
+                            <div class="info-item">
+                                <i class="fas fa-brain"></i>
+                                <h5>التعلم الذكي</h5>
+                                <p>سيتعلم الذكاء الاصطناعي من إجاباتك</p>
+                            </div>
+                            <div class="info-item">
+                                <i class="fas fa-check-circle"></i>
+                                <h5>الاستقلالية</h5>
+                                <p>بعد إكمال 20 درس سيعمل بشكل مستقل</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="training-stats" id="trainingStats" style="display: none;">
+                        <h4>إحصائيات التدريب:</h4>
+                        <div class="stats-grid">
+                            <div class="stat-item">
+                                <span class="stat-label">الدروس المكتملة:</span>
+                                <span class="stat-value" id="completedLessons">0</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-label">معدل النجاح:</span>
+                                <span class="stat-value" id="successRate">0%</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-label">آخر درس:</span>
+                                <span class="stat-value" id="lastLesson">لا يوجد</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- AI Chat Section -->
+            <section id="ai-chatSection" class="content-section">
+                <div class="section-header">
+                    <h2><i class="fas fa-comments"></i> الدردشة مع Deepseek AI</h2>
+                    <p>اطرح أسئلتك واحصل على إجابات ذكية من Deepseek AI</p>
+                </div>
+
+                <!-- API Configuration Warning -->
+                <div id="apiConfigWarning" class="api-config-warning">
+                    <i class="fas fa-exclamation-triangle"></i>
+                    يجب إعداد مفتاح API أولاً لاستخدام الدردشة
+                    <button id="configureApiBtn" class="chat-control-btn" style="margin-right: 10px;">
+                        إعداد API
+                    </button>
+                </div>
+
+                <!-- Chat Container -->
+                <div id="chatContainer" class="chat-container">
+                    <!-- Chat Header -->
+                    <div class="chat-header">
+                        <div class="chat-controls">
+                            <select id="providerSelect" class="provider-select" title="تغيير مقدم الخدمة">
+                                <!-- Options will be populated by JavaScript -->
+                            </select>
+                            <button id="clearChatBtn" class="chat-control-btn" title="مسح الدردشة">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                            <button id="exportChatBtn" class="chat-control-btn" title="تصدير الدردشة">
+                                <i class="fas fa-download"></i>
+                            </button>
+                        </div>
+                        <h3><i class="fas fa-robot"></i> Deepseek AI Assistant</h3>
+                        <p>مساعدك الذكي للأسئلة المحاسبية والعامة</p>
+                    </div>
+
+                    <!-- Chat Messages -->
+                    <div id="chatMessages" class="chat-messages">
+                        <!-- Messages will be rendered here -->
+                    </div>
+
+                    <!-- Chat Input -->
+                    <div class="chat-input-container">
+                        <div class="chat-input-wrapper">
+                            <textarea
+                                id="chatInput"
+                                class="chat-input"
+                                placeholder="اكتب سؤالك هنا... (اضغط Enter للإرسال)"
+                                rows="1"
+                            ></textarea>
+                            <button id="sendChatBtn" class="send-btn" title="إرسال">
+                                <i class="fas fa-paper-plane"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Account Modal -->
+    <div id="accountModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="accountModalTitle">إضافة حساب جديد</h3>
+                <button class="close-btn" id="closeAccountModal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <form id="accountForm" class="account-form">
+                <div class="form-group">
+                    <label for="accountNameAr" id="accountNameArLabel">اسم الحساب (عربي)</label>
+                    <input type="text" id="accountNameAr" required placeholder="">
+                </div>
+                <div class="form-group">
+                    <label for="accountNameEn" id="accountNameEnLabel">اسم الحساب (إنجليزي)</label>
+                    <input type="text" id="accountNameEn" readonly placeholder="">
+                    <small class="form-help">
+                        <i class="fas fa-globe"></i>
+                        سيتم ترجمة الاسم العربي تلقائياً باستخدام قاموس محاسبي شامل وخدمات الترجمة الإلكترونية
+                    </small>
+                </div>
+                <div class="form-group">
+                    <label for="accountType" id="accountTypeLabel">نوع الحساب</label>
+                    <select id="accountType" required>
+                        <option value="">اختر نوع الحساب</option>
+                        <option value="asset">أصول (Assets)</option>
+                        <option value="liability">خصوم (Liabilities)</option>
+                        <option value="equity">حقوق ملكية (Equity)</option>
+                        <option value="revenue">إيرادات (Revenue)</option>
+                        <option value="expense">مصروفات (Expenses)</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="accountRef" id="accountRefLabel">رقم المرجع</label>
+                    <input type="text" id="accountRef" readonly placeholder="">
+                    <small class="form-help">سيتم توليد رقم مرجع فريد تلقائياً</small>
+                </div>
+                <div class="form-group">
+                    <label for="initialBalance" id="initialBalanceLabel">الرصيد الافتتاحي</label>
+                    <input type="number" id="initialBalance" step="0.01" min="0" value="0" placeholder="">
+                </div>
+                <div class="form-actions">
+                    <button type="submit" id="saveAccountBtn" class="primary-btn">
+                        <i class="fas fa-save"></i>
+                        <span id="saveAccountText">حفظ الحساب</span>
+                    </button>
+                    <button type="button" class="cancel-btn" id="cancelAccountBtn">
+                        <i class="fas fa-times"></i>
+                        <span>إلغاء</span>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Journal Entry Modal -->
+    <div id="entryModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="journalModalTitle">إضافة قيد يومية</h3>
+                <button class="close-btn" id="closeJournalModal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <form id="journalForm" class="journal-form">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="entryDate" id="entryDateLabel">التاريخ</label>
+                        <input type="date" id="entryDate" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="entryNumber" id="entryNumberLabel">رقم القيد</label>
+                        <input type="text" id="entryNumber">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="entryDescription" id="entryDescriptionLabel">البيان</label>
+                    <textarea id="entryDescription" rows="2" required></textarea>
+                </div>
+                <div class="journal-lines">
+                    <h4 id="journalLinesTitle">تفاصيل القيد</h4>
+                    <div id="journalLines">
+                        <!-- Journal lines will be added dynamically -->
+                    </div>
+                    <button type="button" id="addLineBtn" class="add-line-btn">
+                        <i class="fas fa-plus"></i>
+                        <span id="addLineText">إضافة سطر</span>
+                    </button>
+                </div>
+                <div class="form-totals">
+                    <div class="total-item">
+                        <span id="totalDebitText">إجمالي المدين:</span>
+                        <span id="totalDebit">0.00</span>
+                    </div>
+                    <div class="total-item">
+                        <span id="totalCreditText">إجمالي الدائن:</span>
+                        <span id="totalCredit">0.00</span>
+                    </div>
+                </div>
+                <div class="form-actions">
+                    <button type="submit" id="saveEntryBtn" class="primary-btn">
+                        <i class="fas fa-save"></i>
+                        <span id="saveJournalText">حفظ القيد</span>
+                    </button>
+                    <button type="button" class="cancel-btn" id="cancelEntryBtn">
+                        <i class="fas fa-times"></i>
+                        <span id="cancelText">إلغاء</span>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- External Libraries -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/tesseract.js/4.1.1/tesseract.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.9.1/chart.min.js"></script>
+    
+    <!-- Platform Optimizations -->
+    <script src="../platform-optimizations.js"></script>
+
+    <!-- AI Provider Manager -->
+    <script src="js/ai-provider-manager.js"></script>
+
+    <!-- Deepseek Chat -->
+    <script src="js/deepseek-chat.js"></script>
+
+    <!-- Translation Service -->
+    <script src="js/online-translation-service.js"></script>
+
+    <!-- Application Scripts -->
+    <script src="js/utils.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/smart-accounting-ai.js"></script>
+    <script src="js/documents.js"></script>
+    <script src="js/journal.js"></script>
+    <script src="js/ledger.js"></script>
+    <script src="js/chart-of-accounts.js"></script>
+    <script src="js/financial-statements.js"></script>
+    <script src="js/app.js"></script>
+    
+    <script>
+        // Initialize system when page loads
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('System initializing...');
+            
+            // Ensure all required elements exist
+            const loginContainer = document.getElementById('loginContainer');
+            const mainApp = document.getElementById('mainApp');
+            const passwordInput = document.getElementById('passwordInput');
+            const loginForm = document.getElementById('loginForm');
+            
+            if (!loginContainer || !mainApp || !passwordInput || !loginForm) {
+                console.error('Required elements missing');
+                return;
+            }
+            
+            // Show login screen
+            loginContainer.style.display = 'flex';
+            mainApp.style.display = 'none';
+            
+            console.log('Login system ready');
+        });
+    </script>
+</body>
+</html>

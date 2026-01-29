@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>اختبار خدمة الترجمة الإلكترونية</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        .test-container {
+            max-width: 1000px;
+            margin: 20px auto;
+            padding: 20px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .test-section {
+            margin-bottom: 30px;
+            padding: 20px;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+        }
+        
+        .test-input {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 6px;
+            font-size: 16px;
+            margin-bottom: 10px;
+        }
+        
+        .test-output {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #28a745;
+            border-radius: 6px;
+            font-size: 16px;
+            background: #f8f9fa;
+            min-height: 50px;
+        }
+        
+        .test-btn {
+            background: #007bff;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 6px;
+            cursor: pointer;
+            margin: 5px;
+        }
+        
+        .test-btn:hover {
+            background: #0056b3;
+        }
+        
+        .quick-test-btn {
+            background: #28a745;
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 4px;
+            cursor: pointer;
+            margin: 3px;
+            font-size: 14px;
+        }
+        
+        .quick-test-btn:hover {
+            background: #1e7e34;
+        }
+        
+        .status-indicator {
+            padding: 10px;
+            border-radius: 6px;
+            margin-bottom: 15px;
+        }
+        
+        .status-online {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        
+        .status-offline {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        
+        .stat-card {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 6px;
+            text-align: center;
+            border: 1px solid #e0e0e0;
+        }
+        
+        .stat-number {
+            font-size: 24px;
+            font-weight: bold;
+            color: #007bff;
+        }
+        
+        .loading {
+            color: #666;
+            font-style: italic;
+        }
+        
+        .error {
+            color: #dc3545;
+            background: #f8d7da;
+            padding: 10px;
+            border-radius: 4px;
+            border: 1px solid #f5c6cb;
+        }
+        
+        .success {
+            color: #155724;
+            background: #d4edda;
+            padding: 10px;
+            border-radius: 4px;
+            border: 1px solid #c3e6cb;
+        }
+    </style>
+</head>
+<body>
+    <div class="test-container">
+        <h1><i class="fas fa-globe"></i> اختبار خدمة الترجمة الإلكترونية للمصطلحات المحاسبية</h1>
+        
+        <!-- Status Section -->
+        <div class="test-section">
+            <h2><i class="fas fa-wifi"></i> حالة الخدمة</h2>
+            <div id="statusIndicator" class="status-indicator">
+                <i class="fas fa-spinner fa-spin"></i> جاري التحقق من حالة الخدمة...
+            </div>
+            
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-number" id="cacheSize">-</div>
+                    <div>عدد الترجمات المحفوظة</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="dictionarySize">-</div>
+                    <div>حجم القاموس المحاسبي</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="availableAPIs">-</div>
+                    <div>خدمات الترجمة المتاحة</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="networkStatus">-</div>
+                    <div>حالة الاتصال</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Manual Translation Test -->
+        <div class="test-section">
+            <h2><i class="fas fa-edit"></i> اختبار الترجمة اليدوية</h2>
+            <input type="text" id="manualInput" class="test-input" placeholder="اكتب اسم الحساب بالعربية هنا...">
+            <button onclick="testManualTranslation()" class="test-btn">
+                <i class="fas fa-language"></i> ترجمة
+            </button>
+            <button onclick="clearManualTest()" class="test-btn" style="background: #6c757d;">
+                <i class="fas fa-eraser"></i> مسح
+            </button>
+            <div id="manualOutput" class="test-output"></div>
+        </div>
+
+        <!-- Quick Tests -->
+        <div class="test-section">
+            <h2><i class="fas fa-bolt"></i> اختبارات سريعة</h2>
+            <p>انقر على أي من الأزرار التالية لاختبار ترجمة مصطلحات محاسبية شائعة:</p>
+            
+            <div style="margin-bottom: 15px;">
+                <strong>الأصول:</strong><br>
+                <button onclick="quickTest('نقدية في الصندوق')" class="quick-test-btn">نقدية في الصندوق</button>
+                <button onclick="quickTest('حساب جاري بنك الراجحي')" class="quick-test-btn">حساب جاري بنك الراجحي</button>
+                <button onclick="quickTest('العملاء')" class="quick-test-btn">العملاء</button>
+                <button onclick="quickTest('المخزون')" class="quick-test-btn">المخزون</button>
+                <button onclick="quickTest('الأثاث والتجهيزات')" class="quick-test-btn">الأثاث والتجهيزات</button>
+            </div>
+            
+            <div style="margin-bottom: 15px;">
+                <strong>الخصوم:</strong><br>
+                <button onclick="quickTest('الموردين')" class="quick-test-btn">الموردين</button>
+                <button onclick="quickTest('القروض قصيرة الأجل')" class="quick-test-btn">القروض قصيرة الأجل</button>
+                <button onclick="quickTest('الرواتب المستحقة')" class="quick-test-btn">الرواتب المستحقة</button>
+                <button onclick="quickTest('أمانات العملاء')" class="quick-test-btn">أمانات العملاء</button>
+            </div>
+            
+            <div style="margin-bottom: 15px;">
+                <strong>الإيرادات:</strong><br>
+                <button onclick="quickTest('المبيعات')" class="quick-test-btn">المبيعات</button>
+                <button onclick="quickTest('إيرادات الخدمات')" class="quick-test-btn">إيرادات الخدمات</button>
+                <button onclick="quickTest('إيرادات الفوائد')" class="quick-test-btn">إيرادات الفوائد</button>
+                <button onclick="quickTest('إيرادات الإيجار')" class="quick-test-btn">إيرادات الإيجار</button>
+            </div>
+            
+            <div style="margin-bottom: 15px;">
+                <strong>المصروفات:</strong><br>
+                <button onclick="quickTest('مصروف الرواتب والأجور')" class="quick-test-btn">مصروف الرواتب والأجور</button>
+                <button onclick="quickTest('مصروف الإيجار')" class="quick-test-btn">مصروف الإيجار</button>
+                <button onclick="quickTest('مصروف الكهرباء')" class="quick-test-btn">مصروف الكهرباء</button>
+                <button onclick="quickTest('مصروف الإعلان والتسويق')" class="quick-test-btn">مصروف الإعلان والتسويق</button>
+            </div>
+            
+            <div id="quickTestOutput" class="test-output" style="display: none;"></div>
+        </div>
+
+        <!-- Batch Test -->
+        <div class="test-section">
+            <h2><i class="fas fa-list"></i> اختبار مجموعي</h2>
+            <button onclick="runBatchTest()" class="test-btn">
+                <i class="fas fa-play"></i> تشغيل اختبار شامل
+            </button>
+            <button onclick="clearBatchTest()" class="test-btn" style="background: #6c757d;">
+                <i class="fas fa-trash"></i> مسح النتائج
+            </button>
+            <div id="batchTestOutput" class="test-output" style="display: none;"></div>
+        </div>
+
+        <!-- Cache Management -->
+        <div class="test-section">
+            <h2><i class="fas fa-database"></i> إدارة ذاكرة التخزين المؤقت</h2>
+            <button onclick="clearCache()" class="test-btn" style="background: #dc3545;">
+                <i class="fas fa-trash-alt"></i> مسح ذاكرة التخزين المؤقت
+            </button>
+            <button onclick="exportCache()" class="test-btn" style="background: #28a745;">
+                <i class="fas fa-download"></i> تصدير الترجمات
+            </button>
+            <div id="cacheOutput" class="test-output" style="display: none;"></div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/online-translation-service.js"></script>
+    
+    <script>
+        // Initialize page
+        document.addEventListener('DOMContentLoaded', function() {
+            updateStatus();
+            setInterval(updateStatus, 5000); // Update every 5 seconds
+        });
+
+        // Update service status
+        function updateStatus() {
+            const statusDiv = document.getElementById('statusIndicator');
+            
+            if (window.translationService) {
+                const stats = window.translationService.getStatistics();
+                
+                if (stats.isOnline) {
+                    statusDiv.className = 'status-indicator status-online';
+                    statusDiv.innerHTML = '<i class="fas fa-check-circle"></i> الخدمة متصلة ومتاحة';
+                } else {
+                    statusDiv.className = 'status-indicator status-offline';
+                    statusDiv.innerHTML = '<i class="fas fa-exclamation-triangle"></i> وضع عدم الاتصال - سيتم استخدام القاموس المحلي';
+                }
+                
+                document.getElementById('cacheSize').textContent = stats.cacheSize;
+                document.getElementById('dictionarySize').textContent = stats.dictionarySize;
+                document.getElementById('availableAPIs').textContent = stats.availableAPIs;
+                document.getElementById('networkStatus').textContent = stats.isOnline ? 'متصل' : 'غير متصل';
+            } else {
+                statusDiv.className = 'status-indicator status-offline';
+                statusDiv.innerHTML = '<i class="fas fa-times-circle"></i> خدمة الترجمة غير متاحة';
+            }
+        }
+
+        // Manual translation test
+        async function testManualTranslation() {
+            const input = document.getElementById('manualInput').value.trim();
+            const output = document.getElementById('manualOutput');
+            
+            if (!input) {
+                output.innerHTML = '<div class="error">يرجى إدخال نص للترجمة</div>';
+                return;
+            }
+            
+            output.innerHTML = '<div class="loading"><i class="fas fa-spinner fa-spin"></i> جاري الترجمة...</div>';
+            
+            try {
+                const result = await window.translationService.translateAccountName(input);
+                output.innerHTML = `
+                    <div class="success">
+                        <strong>النص العربي:</strong> ${input}<br>
+                        <strong>الترجمة الإنجليزية:</strong> ${result}
+                    </div>
+                `;
+            } catch (error) {
+                output.innerHTML = `<div class="error">خطأ في الترجمة: ${error.message}</div>`;
+            }
+        }
+
+        // Clear manual test
+        function clearManualTest() {
+            document.getElementById('manualInput').value = '';
+            document.getElementById('manualOutput').innerHTML = '';
+        }
+
+        // Quick test
+        async function quickTest(arabicText) {
+            const output = document.getElementById('quickTestOutput');
+            output.style.display = 'block';
+            output.innerHTML = '<div class="loading"><i class="fas fa-spinner fa-spin"></i> جاري الترجمة...</div>';
+            
+            try {
+                const result = await window.translationService.translateAccountName(arabicText);
+                output.innerHTML = `
+                    <div class="success">
+                        <strong>النص العربي:</strong> ${arabicText}<br>
+                        <strong>الترجمة الإنجليزية:</strong> ${result}
+                    </div>
+                `;
+            } catch (error) {
+                output.innerHTML = `<div class="error">خطأ في الترجمة: ${error.message}</div>`;
+            }
+        }
+
+        // Batch test
+        async function runBatchTest() {
+            const testTerms = [
+                'نقدية في الصندوق',
+                'حساب جاري',
+                'العملاء',
+                'الموردين',
+                'المبيعات',
+                'مصروف الرواتب',
+                'الأثاث والتجهيزات',
+                'القروض طويلة الأجل',
+                'إيرادات الخدمات',
+                'مصروف الإعلان'
+            ];
+            
+            const output = document.getElementById('batchTestOutput');
+            output.style.display = 'block';
+            output.innerHTML = '<div class="loading"><i class="fas fa-spinner fa-spin"></i> جاري تشغيل الاختبار الشامل...</div>';
+            
+            let results = '<h3>نتائج الاختبار الشامل:</h3>';
+            let successCount = 0;
+            
+            for (const term of testTerms) {
+                try {
+                    const translation = await window.translationService.translateAccountName(term);
+                    results += `
+                        <div style="margin-bottom: 10px; padding: 10px; background: #f8f9fa; border-radius: 4px;">
+                            <strong>${term}</strong> → <em>${translation}</em>
+                        </div>
+                    `;
+                    successCount++;
+                } catch (error) {
+                    results += `
+                        <div style="margin-bottom: 10px; padding: 10px; background: #f8d7da; border-radius: 4px; color: #721c24;">
+                            <strong>${term}</strong> → <em>خطأ: ${error.message}</em>
+                        </div>
+                    `;
+                }
+            }
+            
+            results += `
+                <div class="success" style="margin-top: 15px;">
+                    <strong>ملخص النتائج:</strong> ${successCount}/${testTerms.length} ترجمة ناجحة
+                    (${Math.round((successCount/testTerms.length)*100)}%)
+                </div>
+            `;
+            
+            output.innerHTML = results;
+        }
+
+        // Clear batch test
+        function clearBatchTest() {
+            const output = document.getElementById('batchTestOutput');
+            output.style.display = 'none';
+            output.innerHTML = '';
+        }
+
+        // Clear cache
+        function clearCache() {
+            if (window.translationService) {
+                window.translationService.clearCache();
+                document.getElementById('cacheOutput').style.display = 'block';
+                document.getElementById('cacheOutput').innerHTML = '<div class="success">تم مسح ذاكرة التخزين المؤقت بنجاح</div>';
+                updateStatus();
+            }
+        }
+
+        // Export cache
+        function exportCache() {
+            if (window.translationService) {
+                const cache = window.translationService.cache;
+                const dataStr = JSON.stringify(cache, null, 2);
+                const dataBlob = new Blob([dataStr], {type: 'application/json'});
+                
+                const link = document.createElement('a');
+                link.href = URL.createObjectURL(dataBlob);
+                link.download = 'translation-cache.json';
+                link.click();
+                
+                document.getElementById('cacheOutput').style.display = 'block';
+                document.getElementById('cacheOutput').innerHTML = '<div class="success">تم تصدير الترجمات بنجاح</div>';
+            }
+        }
+    </script>
+</body>
+</html>
